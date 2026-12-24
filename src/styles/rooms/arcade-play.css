@@ -1,0 +1,43 @@
+/* Chapter III play view: reserves the compact dock zone and Tinsel's perch (CRITIC 3, ruling 9). */
+@layer components {
+  .arc-route { position: relative; }
+  .arc-route[data-mode="play"] {
+    /* Dock compact is 200x120 at 16 px from the bottom-left; the perch sits bottom-right. Keep the cabinet above both. */
+    padding-bottom: calc(144px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+  }
+  .arc-play { width: 100%; max-width: 1100px; margin-inline: auto; }
+  @media (max-width: 639px) {
+    .arc-route[data-mode="play"] { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  }
+}
+
+/* Narrow cabinets (phones): fold the face instruments to one strip so the window clears the dock rail (CRITIC 3). */
+@layer components {
+  .arc-route .arc-frame[data-layout="narrow"] { --arc-reserve: calc(372px + env(safe-area-inset-bottom)); }
+  .arc-route .arc-frame[data-layout="narrow"][data-variant="chimney"] { padding-top: 22px; }
+  .arc-route .arc-frame[data-layout="narrow"] .arc-crest { display: none; }
+  .arc-route .arc-frame[data-layout="narrow"] .arc-frame__marquee { height: 40px; min-height: 40px; margin-top: 8px; padding: 0 10px; }
+  .arc-route .arc-frame[data-layout="narrow"] .arc-frame__title { font-size: clamp(10px, 4vw, 16px); white-space: nowrap; }
+  .arc-route .arc-frame[data-layout="narrow"] .chim-hud { flex-wrap: nowrap; align-items: center; gap: 6px; padding: 6px 8px; zoom: 0.68; }
+  .arc-route .arc-frame[data-layout="narrow"] .chim-hud__santa { display: none; }
+}
+
+@layer components {
+  .arc-fit { position: relative; width: 100%; }
+  .arc-fit__inner { transform-origin: 50% 0; width: 100%; }
+}
+
+/* The shell pads <main> by the dock zone: carry the room floor through it so no cream strip shows above the footer. */
+@layer components {
+  .arc-route[data-mode="room"] { margin-bottom: calc(-96px - env(safe-area-inset-bottom)); }
+  .arc-route[data-mode="room"]::after {
+    content: ""; display: block; height: calc(96px + env(safe-area-inset-bottom));
+    background-color: var(--color-umber);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='173' height='4'%3E%3Crect x='170' width='2' height='4' fill='%232B1B12' fill-opacity='0.7'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='60'%3E%3Crect y='58' width='4' height='2' fill='%232B1B12' fill-opacity='0.6'/%3E%3C/svg%3E"),
+      var(--grain);
+    background-size: 173px 100%, 4px 60px, 220px 220px;
+  }
+}

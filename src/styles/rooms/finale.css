@@ -1,0 +1,640 @@
+/* rooms/finale.css: Epilogue · The Postcard (spec 8.9). Owner: room-records-colophon-finale. */
+
+@layer components {
+  .rcf-finale {
+    /* Walnut table top: grain tile of long umber strokes and one knot, planks every 180 px (spec 4.5). */
+    --rcf-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180' viewBox='0 0 320 180'%3E%3Cg fill='none' stroke='%233B2618' stroke-width='1.2' stroke-linecap='round' opacity='.6'%3E%3Cpath d='M0 18 C70 10 130 28 200 18 S290 10 320 18'/%3E%3Cpath d='M0 52 C60 60 120 44 190 54 S280 62 320 52'/%3E%3Cpath d='M0 96 C80 88 150 104 230 94 S300 88 320 96'/%3E%3Cpath d='M0 134 C70 142 150 128 220 138 S290 144 320 134'/%3E%3Cellipse cx='246' cy='72' rx='16' ry='5.5'/%3E%3Cellipse cx='246' cy='72' rx='8' ry='2.6'/%3E%3C/g%3E%3Cpath d='M0 179 H320' stroke='%232B1B12' stroke-width='2' opacity='.85'/%3E%3C/svg%3E");
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--color-snow);
+    background-color: var(--color-walnut);
+    background-image: var(--grain-light), var(--rcf-wood);
+    padding: 56px 24px 128px;
+  }
+
+  .rcf-finale__head {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto 36px;
+    text-align: center;
+  }
+
+  .rcf-finale__chapter {
+    margin: 0 0 14px;
+    font-family: var(--font-fell-sc);
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    color: var(--color-gold-hi);
+  }
+
+  .rcf-finale__title {
+    margin: 0;
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(44px, 4.2vw + 26px, 72px);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    color: var(--color-snow);
+    text-shadow: var(--misreg) calc(var(--misreg) * 0.7) 0 rgba(178, 58, 48, 0.55);
+    text-wrap: balance;
+  }
+
+  .rcf-finale__sub {
+    margin: 14px 0 0;
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: clamp(20px, 1.2vw + 14px, 26px);
+    line-height: 1.25;
+    color: var(--color-aged);
+    text-wrap: balance;
+  }
+
+  /* The table: lamp pool, envelope, pen and tree arranged around the card. */
+  .rcf-table {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .rcf-table__pool {
+    position: absolute;
+    left: -24%;
+    right: -24%;
+    top: -22%;
+    bottom: -26%;
+    width: 148%;
+    height: 148%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .rcf-table__envelope {
+    position: absolute;
+    z-index: 0;
+    top: -44px;
+    right: -46px;
+    width: 230px;
+    transform: rotate(11deg);
+  }
+
+  .rcf-table__pen {
+    position: absolute;
+    z-index: 0;
+    left: -150px;
+    bottom: -34px;
+    width: 290px;
+    transform: rotate(-16deg);
+  }
+
+  .rcf-table__tree {
+    position: absolute;
+    z-index: 3;
+    right: -190px;
+    bottom: -8px;
+    width: 170px;
+  }
+
+  .rcf-tree-slot {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+  }
+
+  .rcf-card-stage {
+    position: relative;
+    z-index: 1;
+    perspective: 1800px;
+    transform: rotate(-0.8deg);
+  }
+
+  .rcf-card {
+    position: relative;
+    box-shadow: var(--shadow-lift);
+    transform-style: flat;
+    background: var(--color-snow);
+  }
+
+  .rcf-card[data-turning] {
+    will-change: transform;
+  }
+
+  .rcf-card__shade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 46%;
+    background: var(--color-cocoa);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rcf-letters-in {
+    animation: rcf-fade-in 320ms var(--ease-paper) both;
+  }
+
+  /* ---------------------------------------------------------------- back */
+  .rcf-back {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 900 / 560;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(14px, 2.6cqi, 26px) clamp(16px, 3.2cqi, 32px);
+    background: var(--color-snow) var(--grain);
+    color: var(--color-cocoa);
+    border: 2px solid var(--color-cocoa);
+    outline: 1px solid var(--color-gold-lo);
+    outline-offset: -9px;
+  }
+
+  .rcf-back__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-cocoa);
+    margin-bottom: clamp(10px, 2cqi, 18px);
+  }
+
+  .rcf-back__kind {
+    font-family: var(--font-fell-sc);
+    font-size: clamp(18px, 2.6cqi, 24px);
+    letter-spacing: 0.12em;
+  }
+
+  .rcf-back__press {
+    font-family: var(--font-fell-sc);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--color-walnut);
+  }
+
+  .rcf-back__body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 2px 1fr;
+    gap: clamp(14px, 2.8cqi, 28px);
+    min-height: 0;
+  }
+
+  .rcf-back__msg {
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: clamp(18px, 2.35cqi, 22px);
+    line-height: 1.3;
+  }
+
+  .rcf-back__msg p {
+    margin: 0 0 0.45em;
+    text-wrap: pretty;
+  }
+
+  .rcf-back__dear {
+    margin-bottom: 0.2em;
+  }
+
+  .rcf-back__fell {
+    font-family: var(--font-fell);
+    font-style: italic;
+  }
+
+  .rcf-back__nick {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-size: clamp(32px, 4cqi, 38px);
+    line-height: 1;
+    color: var(--color-cocoa);
+    overflow-wrap: anywhere;
+  }
+
+  .rcf-back__sig {
+    margin: 0.1em 0 0 !important;
+    font-family: var(--font-script);
+    font-style: normal;
+    font-size: clamp(40px, 5.4cqi, 48px);
+    line-height: 1;
+    color: var(--color-red);
+  }
+
+  .rcf-back__cosign {
+    margin: 0 0 0.5em 1.4em !important;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 1.2;
+    transform: rotate(-2deg);
+    transform-origin: left center;
+  }
+
+  .rcf-back__ps {
+    margin: 0 !important;
+    font-style: normal;
+    font-size: 17px;
+    line-height: 1.3;
+    color: var(--color-red);
+    transform: rotate(-1deg);
+    transform-origin: left center;
+  }
+
+  .rcf-back__rule {
+    background: var(--color-cocoa);
+    width: 2px;
+  }
+
+  .rcf-back__addr {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .rcf-back__post {
+    --sw: clamp(88px, 12.5cqi, 112px);
+    position: relative;
+    height: calc(var(--sw) * 1.26);
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .rcf-back__place {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: calc(var(--sw) * 0.92);
+    aspect-ratio: 84 / 100;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    text-align: center;
+    border: 1.5px dashed var(--color-walnut);
+    font-family: var(--font-fell-sc);
+    font-size: 14px;
+    line-height: 1.1;
+    color: var(--color-walnut);
+  }
+
+  .rcf-back__stamp {
+    position: absolute;
+    top: 0;
+    right: 2px;
+    width: var(--sw);
+    transform: rotate(3deg);
+  }
+
+  .rcf-back__stamp > svg,
+  .rcf-back__pm > svg {
+    display: block;
+  }
+
+  /* The date ring sits left of the stamp and its five wavy cancels run across it (spec 5.10). */
+  .rcf-back__pm {
+    position: absolute;
+    top: calc(var(--sw) * 0.12);
+    right: calc(var(--sw) * 0.04);
+    width: calc(var(--sw) * 2.3);
+  }
+
+  /* Ruled address lines: a repeating 1.5 px rule tile (an SVG, not a gradient), so wrapped lines get rules too. */
+  .rcf-back__lines {
+    list-style: none;
+    margin: auto 0 4%;
+    padding: 0;
+    font-family: var(--font-script);
+    font-size: clamp(32px, 3.9cqi, 36px);
+    line-height: 44px;
+  }
+
+  .rcf-back__lines li {
+    padding-top: 2px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='44'%3E%3Cpath d='M0 40.75 H8' stroke='%232B1B12' stroke-width='1.5'/%3E%3C/svg%3E") 0 2px / 100% 44px repeat-y;
+    overflow-wrap: anywhere;
+  }
+
+  .rcf-back__to {
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: 20px;
+  }
+
+  .rcf-back[data-layout='narrow'] {
+    aspect-ratio: 2 / 3;
+    padding: 16px 18px 20px;
+  }
+
+  .rcf-back[data-layout='narrow'] .rcf-back__press {
+    display: none;
+  }
+
+  .rcf-back[data-layout='narrow'] .rcf-back__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 0 auto;
+    min-height: auto;
+  }
+
+  .rcf-back[data-layout='narrow'] .rcf-back__body > * {
+    flex-shrink: 0;
+  }
+
+  .rcf-back[data-layout='narrow'] .rcf-back__post {
+    --sw: 92px;
+    margin: -4px 0 4px;
+  }
+
+  .rcf-back[data-layout='narrow'] .rcf-back__rule {
+    width: 100%;
+    height: 2px;
+  }
+
+  .rcf-back[data-layout='narrow'] .rcf-back__msg {
+    font-size: 18px;
+  }
+
+  .rcf-back[data-layout='narrow'] .rcf-back__lines {
+    margin-top: 0;
+  }
+
+  /* ---------------------------------------------------------------- actions */
+  .rcf-finale__actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    margin: 56px auto 0;
+    max-width: 880px;
+  }
+
+  .rcf-claim {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 16px;
+  }
+
+  .rcf-claim.is-jealous .rcf-claim__ticket {
+    animation: rcf-jealous 800ms steps(8, end) both;
+  }
+
+  .rcf-claim__note {
+    margin: 0;
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--color-aged);
+  }
+
+  .rcf-reward {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 28px 36px;
+  }
+
+  /* L09 inline greeting loader: a proof slip on the table. */
+  .rcf-gl {
+    width: min(580px, 100%);
+    padding: 18px 22px 20px;
+    background: var(--color-ivory) var(--grain);
+    color: var(--color-cocoa);
+    box-shadow: var(--shadow-lift);
+    transform: rotate(-0.6deg);
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+
+  .rcf-gl__title {
+    margin: 0;
+    font-family: var(--font-fell);
+    font-size: 26px;
+    line-height: 1.1;
+  }
+
+  .rcf-gl__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .rcf-gl__strip {
+    position: relative;
+    flex: 1;
+    height: 34px;
+    border: 2px solid var(--color-cocoa);
+    background: var(--color-snow);
+  }
+
+  .rcf-gl__ink {
+    position: absolute;
+    inset: 0;
+    background: var(--color-cocoa);
+    transition: clip-path 140ms linear;
+  }
+
+  .rcf-gl__task {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-family: var(--font-typed);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--color-cocoa);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .rcf-gl__ink .rcf-gl__task {
+    color: var(--color-snow);
+  }
+
+  .rcf-gl__jam {
+    position: absolute;
+    right: -16px;
+    top: 7px;
+    width: 18px;
+    height: 16px;
+    background: var(--color-red);
+    border: 2px solid var(--color-cocoa);
+    border-left: 0;
+    transform: rotate(-8deg);
+  }
+
+  .rcf-gl__pct {
+    min-width: 3.2em;
+    text-align: right;
+    font-family: var(--font-wood);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--color-red);
+  }
+
+  .rcf-gl__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    width: 100%;
+  }
+
+  .rcf-gl__line {
+    flex: 1 1 220px;
+    margin: 0;
+    font-family: var(--font-typed);
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+
+  .rcf-gl__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--color-kraft) var(--grain);
+    border: 1px solid var(--color-cocoa);
+    font-family: var(--font-typed);
+    font-size: 13px;
+    color: var(--color-cocoa);
+  }
+
+  /* Typewriter key (spec 7.5) for the loader Cancel. */
+  .rcf-key {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--color-cocoa);
+    color: var(--color-snow);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 0 2px #2b1b12, inset 0 0 0 4px #b98a3e, 0 3px 0 #7c5a24;
+    cursor: pointer;
+  }
+
+  .rcf-key:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 0 0 2px #2b1b12, inset 0 0 0 4px #b98a3e, 0 1px 0 #7c5a24;
+  }
+
+  .rcf-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------------------------------------------------------------- responsive */
+  @media (max-width: 1279.98px) {
+    .rcf-table__tree {
+      right: -26px;
+      top: -118px;
+      bottom: auto;
+      width: 112px;
+    }
+    .rcf-table__pen {
+      left: -90px;
+      bottom: -40px;
+      width: 240px;
+    }
+  }
+
+  @media (max-width: 1023.98px) {
+    .rcf-finale {
+      padding: 40px 16px 120px;
+    }
+    .rcf-table__envelope {
+      right: -20px;
+      top: -36px;
+      width: 170px;
+    }
+    .rcf-table__pen {
+      display: none;
+    }
+  }
+
+  @media (max-width: 639.98px) {
+    .rcf-finale {
+      padding: 28px 8px calc(112px + env(safe-area-inset-bottom));
+    }
+    .rcf-finale__head {
+      margin-bottom: 64px;
+      padding: 0 8px;
+    }
+    .rcf-card-stage {
+      transform: none;
+    }
+    .rcf-table__envelope {
+      width: 120px;
+      top: -26px;
+      right: 6px;
+    }
+    .rcf-table__tree {
+      top: -86px;
+      right: 2px;
+      width: 74px;
+    }
+    .rcf-finale__actions {
+      margin-top: 36px;
+    }
+    .rcf-reward {
+      gap: 22px;
+    }
+  }
+}
+
+@keyframes rcf-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* V12 jealous CTA: a wiggle on twos, finite (0.8 s). */
+@keyframes rcf-jealous {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(-4deg);
+  }
+  30% {
+    transform: rotate(4deg);
+  }
+  45% {
+    transform: rotate(-3deg);
+  }
+  60% {
+    transform: rotate(3deg);
+  }
+  80% {
+    transform: rotate(-1deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.reduce-motion .rcf-claim.is-jealous .rcf-claim__ticket {
+  animation: none;
+}
+
+.reduce-motion .rcf-letters-in {
+  animation-duration: 150ms;
+}

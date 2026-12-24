@@ -1,0 +1,362 @@
+/* rooms/colophon.css: § The Colophon (spec 8.8). Owner: room-records-colophon-finale. */
+
+@layer components {
+  .rcf-colophon {
+    position: relative;
+    background-color: var(--color-umber);
+    background-image: var(--grain-light);
+    color: var(--color-cocoa);
+    padding: 0 0 216px;
+  }
+
+  /* the reading rule: a thin cocoa rule that fills with red ink */
+  .rcf-rule {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--color-ivory);
+    padding: 0 20px;
+  }
+
+  .rcf-rule__track {
+    height: 4px;
+    background: var(--color-cocoa);
+    margin: 0 -20px;
+    position: relative;
+  }
+
+  .rcf-rule__ink {
+    height: 100%;
+    background: var(--color-red);
+    box-shadow: 0 1px 0 var(--color-cocoa);
+    transition: width 120ms steps(3);
+  }
+
+  .rcf-rule[data-phase='backwards'] .rcf-rule__ink {
+    transition: width 700ms steps(8);
+  }
+
+  .rcf-rule__read {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+    padding: 3px 0;
+    font: 400 13px/1.2 var(--font-fell-sc);
+    letter-spacing: 0.06em;
+  }
+
+  .rcf-rule__pct {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-red);
+  }
+
+  .rcf-rule__line {
+    font: 400 13px/1.2 var(--font-fell);
+    font-style: italic;
+    text-align: right;
+    color: var(--color-saddle);
+  }
+
+  .rcf-colophon__col {
+    max-width: 640px;
+    margin: 32px auto 0;
+    padding: 40px 28px 48px;
+    background-color: var(--color-ivory);
+    background-image: var(--grain-light);
+    box-shadow: 0 0 0 2px var(--color-cocoa), inset 0 0 0 8px var(--color-ivory), inset 0 0 0 9.5px var(--color-saddle), 8px 8px 0 var(--color-night);
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    font: 400 16px/1.55 var(--font-sans);
+  }
+
+  .rcf-colophon__col p {
+    margin: 0 0 10px;
+  }
+
+  .rcf-colophon__head {
+    text-align: center;
+    position: relative;
+  }
+
+  .rcf-colophon__device {
+    display: block;
+    margin: 0 auto 16px;
+  }
+
+  .rcf-colophon__title {
+    margin: 0;
+    font: 400 44px/1.1 var(--font-fell);
+    font-style: italic;
+    position: relative;
+    display: inline-block;
+  }
+
+  .rcf-colophon__sp {
+    position: absolute;
+    left: 100%;
+    top: -6px;
+    margin-left: 10px;
+    font-size: 15px;
+    color: var(--color-red);
+    transform: rotate(-6deg);
+    white-space: nowrap;
+  }
+
+  .rcf-colophon__folio {
+    margin: 8px 0 0;
+    font: 400 15px/1 var(--font-fell-sc);
+    letter-spacing: 0.08em;
+    color: var(--color-saddle);
+  }
+
+  .rcf-colophon__scribble {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: var(--color-red);
+    transform: rotate(-1.5deg);
+  }
+
+  .rcf-colophon__h {
+    margin: 0 0 8px;
+    font: 400 24px/1.15 var(--font-fell);
+    font-style: italic;
+    border-bottom: 1.5px solid var(--color-cocoa);
+    padding-bottom: 4px;
+  }
+
+  .rcf-colophon__note {
+    font: 400 14px/1.4 var(--font-fell);
+    font-style: italic;
+    color: var(--color-saddle);
+  }
+
+  .rcf-tally {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rcf-tally__row {
+    display: grid;
+    grid-template-columns: minmax(0, 11.5em) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+    position: relative;
+  }
+
+  .rcf-tally__label {
+    font: 400 15px/1.25 var(--font-fell);
+  }
+
+  .rcf-tally__marks {
+    min-width: 0;
+    overflow: hidden;
+    padding: 2px 0;
+  }
+
+  .rcf-tally__marks svg {
+    display: block;
+    max-width: 100%;
+    height: 22px;
+    width: auto;
+  }
+
+  .rcf-tally__n {
+    font: 700 14px/1 var(--font-sans);
+    min-width: 3ch;
+    text-align: right;
+  }
+
+  .rcf-tally__fixed {
+    grid-column: 2 / 4;
+    font-size: 13px;
+    color: var(--color-red);
+    transform: rotate(-1.5deg);
+  }
+
+  .rcf-instr {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rcf-instr li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    font-size: 15px;
+  }
+
+  .rcf-instr__hand {
+    margin-top: 2px;
+  }
+
+  /* the rule boxes: set in a double rule, a no-troll zone */
+  .rcf-box {
+    padding: 20px 22px 14px;
+    background: var(--color-snow);
+    box-shadow: 0 0 0 1.5px var(--color-cocoa), inset 0 0 0 5px var(--color-snow), inset 0 0 0 6.5px var(--color-cocoa);
+    scroll-margin-top: 48px;
+    font-size: 15px;
+  }
+
+  .rcf-box__list {
+    margin: 0 0 10px;
+    padding-left: 1.2em;
+  }
+
+  .rcf-box__rules {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rcf-box__rules li {
+    display: grid;
+    grid-template-columns: 2.4em minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .rcf-box__num {
+    font: 400 15px/1.55 var(--font-fell);
+    font-style: italic;
+    color: var(--color-red);
+  }
+
+  .rcf-setin {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .rcf-setin__fell { font-family: var(--font-fell); }
+  .rcf-setin__fell-sc { font-family: var(--font-fell-sc); letter-spacing: 0.04em; }
+  .rcf-setin__wood { font-family: var(--font-wood); font-size: 16px; }
+  .rcf-setin__sans { font-family: var(--font-sans); font-size: 15px; }
+  .rcf-setin__typed { font-family: var(--font-typed); font-size: 15px; }
+  .rcf-setin__hand { font-family: var(--font-hand); font-size: 15px; }
+  .rcf-setin__script { font-family: var(--font-script); font-size: 22px; }
+
+  .rcf-with {
+    font: 400 17px/1.4 var(--font-fell);
+  }
+
+  .rcf-sheet {
+    margin: 12px 0 14px;
+    padding: 14px 12px 10px;
+    background: var(--color-snow);
+    box-shadow: 0 0 0 1.5px var(--color-cocoa);
+  }
+
+  .rcf-sheet__faces {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rcf-sheet__face {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .rcf-sheet__face figcaption {
+    font: 400 11.5px/1.25 var(--font-hand);
+    color: var(--color-saddle);
+  }
+
+  .rcf-sheet__title {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px dotted var(--color-cocoa);
+    font: 400 13px/1.2 var(--font-fell-sc);
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  .rcf-colophon__end {
+    text-align: center;
+    padding-top: 8px;
+  }
+
+  .rcf-colophon__fleuron {
+    display: block;
+    margin: 0 auto 10px;
+  }
+
+  .rcf-colophon__endmark {
+    font: 400 15px/1.4 var(--font-fell);
+    font-style: italic;
+    color: var(--color-saddle);
+  }
+
+  .rcf-colophon__skip {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (max-width: 480px) {
+    .rcf-colophon__title {
+      font-size: 36px;
+    }
+
+    .rcf-tally__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .rcf-tally__label {
+      grid-column: 1 / -1;
+    }
+
+    .rcf-tally__marks {
+      grid-column: 1;
+    }
+
+    .rcf-sheet__faces {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 8px;
+    }
+
+    .rcf-colophon__sp {
+      position: static;
+      display: block;
+      margin: 4px 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rcf-rule__ink {
+      transition: none;
+    }
+  }
+}
+
+@layer components {
+  .rcf-box__list { list-style: disc; padding-left: 1.4em; }
+  .rcf-box__list li::marker { color: var(--color-red); }
+}

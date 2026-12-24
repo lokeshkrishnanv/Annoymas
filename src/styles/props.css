@@ -1,0 +1,270 @@
+/* props.css: v2 styles. Owner is listed in scratchpad/v2-build/CONTRACT.md. Keep component rules inside @layer components; keyframes may stay unlayered. */
+
+/*
+ * The props library (src/art/props). Loops carry the class np-loop so they can be paused off-screen
+ * (data-np-paused, set by useLoopPause) and stopped in reduced motion (html.reduce-motion).
+ * Only transform and opacity animate.
+ */
+
+@layer components {
+  .np-prop {
+    display: inline-block;
+    vertical-align: middle;
+    flex: none;
+  }
+
+  /* ---------------- gauge (spec 7.7) */
+  .np-gauge__tremble--on {
+    transform-origin: 100px 100px;
+    transform-box: view-box;
+    animation: np-tremble 0.167s steps(1) infinite;
+  }
+
+  /* ---------------- platen press (spec 5.9) */
+  .np-press--running .np-press__spokes {
+    animation: np-spin 1.6s linear infinite;
+  }
+  .np-press--running .np-press__platen {
+    animation: np-platen 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .np-press__legs--a {
+    animation: np-frame-a 0.5s steps(1) infinite;
+  }
+  .np-press__legs--b {
+    opacity: 0;
+    animation: np-frame-b 0.5s steps(1) infinite;
+  }
+
+  /* ---------------- gears (spec 5.9) */
+  .np-gear__turn {
+    transform-box: view-box;
+  }
+  .np-gear--cw .np-gear__turn {
+    animation: np-spin var(--np-gear-period, 20s) linear infinite;
+  }
+  .np-gear--ccw .np-gear__turn {
+    animation: np-spin-rev var(--np-gear-period, 20s) linear infinite;
+  }
+}
+
+/* paused off-screen or while the tab is hidden */
+[data-np-paused] .np-loop,
+[data-np-paused].np-loop {
+  animation-play-state: paused !important;
+}
+
+/* reduced motion: loops stop (spec 9.4); the jammed press shows its first leg frame, still */
+html.reduce-motion .np-loop {
+  animation: none !important;
+}
+html.reduce-motion .np-press__legs--b {
+  opacity: 0;
+}
+
+@keyframes np-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes np-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes np-tremble {
+  0% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+@keyframes np-platen {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+/* two-frame swaps: frame a shows for the first half of each cycle, frame b for the second */
+@keyframes np-frame-a {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes np-frame-b {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------------- trees (spec 5.7): dance, wobble, lights */
+[data-np-dance] .np-tree__tier--1,
+[data-np-dance] .np-tree__tier--3 {
+  animation: np-tier-a 1.6s ease-in-out both;
+}
+[data-np-dance] .np-tree__tier--2 {
+  animation: np-tier-b 1.6s ease-in-out 90ms both;
+}
+[data-np-dance] .np-tree__tier--3 {
+  animation-delay: 180ms;
+}
+[data-np-dance] .np-tree__ornament {
+  animation: np-orn-swing 1.6s ease-in-out both;
+}
+[data-np-dance] .np-tree__sway {
+  animation: np-tree-squash 1.75s ease-out both;
+}
+[data-np-wobble] .np-tree__sway {
+  animation: np-tree-wobble 0.45s ease-out both;
+}
+.np-tree__lights {
+  opacity: 0;
+}
+.np-tree__lights--on,
+[data-np-blink] .np-tree__lights {
+  opacity: 1;
+}
+.np-tree__lights--on .np-tree__bulb--a {
+  animation: np-twinkle 1.2s steps(2) infinite;
+}
+.np-tree__lights--on .np-tree__bulb--b {
+  animation: np-twinkle 1.2s steps(2) 0.6s infinite;
+}
+/* reduced motion: the dance becomes blinking lights (spec 5.7) */
+html [data-np-blink] .np-tree__bulb--a,
+html.reduce-motion [data-np-blink] .np-tree__bulb--a {
+  animation: np-blink 0.4s steps(1) 4 !important;
+}
+html [data-np-blink] .np-tree__bulb--b,
+html.reduce-motion [data-np-blink] .np-tree__bulb--b {
+  animation: np-blink 0.4s steps(1) 0.2s 4 !important;
+}
+html.reduce-motion [data-np-dance] *,
+html.reduce-motion [data-np-wobble] * {
+  animation: none !important;
+}
+
+@keyframes np-tier-a {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  12% {
+    transform: rotate(5deg);
+  }
+  26% {
+    transform: rotate(-5deg);
+  }
+  40% {
+    transform: rotate(5deg);
+  }
+  54% {
+    transform: rotate(-5deg);
+  }
+  68% {
+    transform: rotate(5deg);
+  }
+  82% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes np-tier-b {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  12% {
+    transform: rotate(-5deg);
+  }
+  26% {
+    transform: rotate(5deg);
+  }
+  40% {
+    transform: rotate(-5deg);
+  }
+  54% {
+    transform: rotate(5deg);
+  }
+  68% {
+    transform: rotate(-5deg);
+  }
+  82% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes np-orn-swing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-12deg);
+  }
+  45% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+  90% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes np-tree-squash {
+  0%,
+  84% {
+    transform: scale(1, 1);
+  }
+  91% {
+    transform: scale(1.04, 0.93);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes np-tree-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  55% {
+    transform: rotate(2deg);
+  }
+  80% {
+    transform: rotate(-1deg);
+  }
+}
+@keyframes np-twinkle {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes np-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}

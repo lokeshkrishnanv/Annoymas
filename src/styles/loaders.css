@@ -1,0 +1,558 @@
+/* loaders.css: v2 styles. Owner: overlays-visuals (see scratchpad/v2-build/CONTRACT.md).
+ * The Press Room, the press strip (B08) and the stopwatch chip (spec 7.10, 10.12).
+ * Component rules sit inside @layer components; keyframes stay unlayered. */
+
+@layer components {
+  .ld-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ld-caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1.02em;
+    margin-left: 3px;
+    vertical-align: -0.16em;
+    background: currentColor;
+    opacity: 0.85;
+    animation: ld-blink 1.06s steps(1) infinite;
+  }
+
+  /* ------------------------------------------------------------------ stopwatch chip */
+  .ld-chip {
+    --chip-clip: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 calc(100% - 10px), 0 10px);
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    transform: rotate(-1.5deg);
+    color: var(--color-cocoa);
+  }
+  .ld-chip__shadow {
+    position: absolute;
+    inset: 0;
+    background: rgba(43, 27, 18, 0.24);
+    clip-path: var(--chip-clip);
+    transform: translate(2px, 3px);
+  }
+  .ld-chip__face {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 13px 0 25px;
+    background: var(--color-kraft) var(--grain);
+    clip-path: var(--chip-clip);
+  }
+  .ld-chip__eyelet {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 9999px;
+    background: var(--color-cocoa);
+    box-shadow:
+      0 0 0 2px var(--color-gold),
+      0 0 0 3.2px var(--color-cocoa);
+  }
+  .ld-chip__icon {
+    flex: none;
+  }
+  .ld-chip__text {
+    padding-top: 2px;
+    font: 400 13px/1 var(--font-typed);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .ld-chip--in {
+    animation: ld-chip-in 190ms var(--ease-stamp) both;
+  }
+
+  /* ------------------------------------------------------------------ the strip (shared) */
+  .ld-strip {
+    position: relative;
+    height: 34px;
+  }
+  .ld-strip--button {
+    height: 44px;
+  }
+  .ld-strip__bed {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 2px solid var(--color-cocoa);
+    background: var(--color-aged) var(--grain);
+  }
+  .ld-strip__text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 2px 16px 0;
+    overflow: hidden;
+    font: 400 15px/1 var(--font-typed);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ld-strip--button .ld-strip__text {
+    padding: 2px 14px 0;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+  .ld-strip__text--blind {
+    color: rgba(43, 27, 18, 0.2);
+  }
+  .ld-strip__ink {
+    position: absolute;
+    inset: 0;
+    background: var(--color-cocoa);
+    transition: clip-path 120ms linear;
+  }
+  .ld-strip__text--print {
+    color: var(--color-snow);
+  }
+  .ld-strip__smudge {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    background: rgba(43, 27, 18, 0.34);
+    animation: ld-smudge 600ms ease-out forwards;
+  }
+  .ld-strip__track {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    transition: transform 120ms linear;
+  }
+  .ld-strip__roller {
+    position: absolute;
+    right: -7px;
+    top: 0;
+    width: 14px;
+    height: 100%;
+  }
+  .ld-strip--snap .ld-strip__ink,
+  .ld-strip--snap .ld-strip__track {
+    transition: none;
+  }
+  .ld-strip__jam {
+    position: absolute;
+    right: -30px;
+    top: -12px;
+    height: calc(100% + 24px);
+    aspect-ratio: 32 / 52;
+    animation: ld-jam-in 170ms var(--ease-stamp) both;
+  }
+  .ld-strip--twitch {
+    animation: ld-twitch 340ms steps(2) 1;
+  }
+
+  /* ------------------------------------------------------------------ B08 button strip */
+  .ld-pstrip {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 240px;
+    max-width: 100%;
+    color: var(--color-cocoa);
+  }
+  .ld-pstrip__row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .ld-pstrip__row > .ld-strip {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ld-pstrip__pct {
+    min-width: 2.7em;
+    font: 400 24px/1 var(--font-wood);
+    color: var(--color-red);
+    text-align: right;
+  }
+  .ld-pstrip__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+  }
+  .ld-pstrip__status {
+    min-height: 1.35em;
+    font: 400 14px/1.35 var(--font-typed);
+    letter-spacing: 0.02em;
+  }
+  .ld-pstrip__status--oops,
+  .ld-room__line--oops {
+    color: var(--color-red);
+  }
+  .ld-pstrip__tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+  }
+
+  /* ------------------------------------------------------------------ the Press Room (full screen, z 70) */
+  .ld-room {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-full);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 18px;
+    background: var(--color-ivory) var(--grain);
+    color: var(--color-cocoa);
+    animation: ld-room-in 220ms var(--ease-paper) both;
+  }
+  .ld-room__frame {
+    position: fixed;
+    inset: 14px;
+    border: 2px solid var(--color-cocoa);
+    pointer-events: none;
+  }
+  .ld-room__frame::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(43, 27, 18, 0.6);
+  }
+  .ld-room__head {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    width: min(100%, 1080px);
+    padding: 34px 18px 10px;
+    border-bottom: 1px solid rgba(43, 27, 18, 0.45);
+    color: var(--color-walnut);
+  }
+  .ld-room__room {
+    font: 400 15px/1 var(--font-fell-sc);
+    letter-spacing: 0.05em;
+  }
+  .ld-room__imprint {
+    font: italic 400 15px/1 var(--font-fell);
+  }
+  .ld-room__body {
+    position: relative;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 18px 0 12px;
+  }
+  .ld-room__stage {
+    position: relative;
+    width: 220px;
+    height: 192px;
+  }
+  .ld-room__press {
+    position: relative;
+    z-index: 1;
+    display: block;
+  }
+  .ld-room__sheet {
+    position: absolute;
+    left: 82px;
+    top: 72px;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 64px;
+    height: 84px;
+    padding: 8px 7px 0;
+    border: 1.5px solid var(--color-cocoa);
+    background: var(--color-snow) var(--grain);
+    box-shadow: var(--shadow-paper);
+    transform: translateY(10%);
+  }
+  .ld-room--complete .ld-room__sheet {
+    z-index: 2;
+  }
+  .ld-room__sheet-num {
+    font: 400 15px/1 var(--font-fell);
+    color: var(--color-red);
+  }
+  .ld-room__sheet-title {
+    max-width: 100%;
+    overflow: hidden;
+    font: italic 400 8px/1.1 var(--font-fell);
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: clip;
+  }
+  .ld-room__sheet-rules {
+    width: 44px;
+    height: 34px;
+    margin-top: 3px;
+    border-top: 1px solid rgba(43, 27, 18, 0.5);
+    border-bottom: 1px solid rgba(43, 27, 18, 0.5);
+    box-shadow:
+      inset 0 7px 0 -6px rgba(43, 27, 18, 0.45),
+      inset 0 15px 0 -14px rgba(43, 27, 18, 0.45),
+      inset 0 23px 0 -22px rgba(43, 27, 18, 0.45);
+  }
+  .ld-room__fig {
+    margin: 4px 0 0;
+    font: italic 400 15px/1.2 var(--font-fell);
+    color: var(--color-walnut);
+  }
+  .ld-room__docket {
+    position: absolute;
+    top: 22%;
+    right: max(4vw, 40px);
+    width: 292px;
+    padding: 18px 18px 14px;
+    background: var(--color-kraft) var(--grain);
+    box-shadow: var(--shadow-paper);
+    transform: rotate(2.4deg);
+    color: var(--color-cocoa);
+    font: 400 13px/1.35 var(--font-typed);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .ld-room__docket::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(43, 27, 18, 0.45);
+    pointer-events: none;
+  }
+  .ld-room__docket-tack {
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    margin-left: -10px;
+  }
+  .ld-room__docket-head {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 3px double var(--color-cocoa);
+    font: 400 15px/1 var(--font-wood);
+    letter-spacing: 0.02em;
+  }
+  .ld-room__docket-head span {
+    font: 400 13px/1.4 var(--font-typed);
+  }
+  .ld-room__docket dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px 10px;
+    margin: 0;
+  }
+  .ld-room__docket dt {
+    color: var(--color-umber);
+  }
+  .ld-room__docket dd {
+    margin: 0;
+    border-bottom: 1px dotted rgba(43, 27, 18, 0.55);
+  }
+  .ld-room__docket-red {
+    position: relative;
+    justify-self: start;
+    white-space: nowrap;
+  }
+  .ld-room__docket-red::after {
+    content: "";
+    position: absolute;
+    inset: -4px -6px -3px -7px;
+    border: 2px solid var(--color-red);
+    border-radius: 50%;
+    transform: rotate(-2.5deg);
+  }
+  @media (max-width: 1179.98px) {
+    .ld-room__docket {
+      display: none;
+    }
+  }
+  .ld-room__title {
+    margin: 12px 0 20px;
+    font: 400 44px/1.04 var(--font-fell);
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: var(--misreg) calc(var(--misreg) * 0.7) 0 rgba(178, 58, 48, 0.45);
+  }
+  .ld-room__meter,
+  .ld-room__readout,
+  .ld-room__tools {
+    width: min(520px, 86vw);
+  }
+  .ld-room__meter {
+    position: relative;
+    padding-right: 4px;
+  }
+  .ld-room__readout {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .ld-room__line {
+    flex: 1 1 auto;
+    min-height: 2.8em;
+    margin: 6px 0 0;
+    font: 400 16px/1.4 var(--font-typed);
+    letter-spacing: 0.02em;
+    text-wrap: pretty;
+  }
+  .ld-room__pct {
+    flex: none;
+    min-width: 3em;
+    font: 400 48px/1 var(--font-wood);
+    color: var(--color-red);
+    text-align: right;
+  }
+  .ld-room__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 18px;
+    min-height: 48px;
+    margin-top: 14px;
+  }
+  .ld-room__chip {
+    display: inline-flex;
+    min-height: 32px;
+  }
+  .ld-room__cancel {
+    margin-left: auto;
+  }
+  .ld-room__folio {
+    position: relative;
+    padding: 6px 0 30px;
+    font: italic 400 15px/1 var(--font-fell);
+    color: var(--color-walnut);
+  }
+
+  @media (max-width: 767.98px) {
+    .ld-room {
+      padding: 0 12px calc(92px + env(safe-area-inset-bottom));
+    }
+    .ld-room__frame {
+      inset: 8px;
+    }
+    .ld-room__head {
+      padding: 24px 10px 8px;
+    }
+    .ld-room__imprint {
+      display: none;
+    }
+    .ld-room__stage {
+      transform: scale(0.8);
+      margin: -18px 0 -24px;
+    }
+    .ld-room__title {
+      font-size: 34px;
+      margin: 8px 0 16px;
+    }
+    .ld-room__pct {
+      font-size: 40px;
+    }
+    .ld-room__line {
+      font-size: 15px;
+    }
+    .ld-room__folio {
+      display: none;
+    }
+  }
+  @media (max-height: 700px) and (min-width: 768px) {
+    .ld-room__stage {
+      transform: scale(0.8);
+      margin: -20px 0 -24px;
+    }
+  }
+
+  /* reduced motion (spec 9.4): entrances become a 150 ms fade, loops stop, no twitch, no jolt */
+  html.reduce-motion .ld-room {
+    animation: ld-fade 150ms ease-out both;
+  }
+  html.reduce-motion .ld-caret {
+    animation: none;
+  }
+  html.reduce-motion .ld-chip--in,
+  html.reduce-motion .ld-strip__jam {
+    animation: ld-fade 150ms ease-out both;
+  }
+  html.reduce-motion .ld-strip--twitch {
+    animation: none;
+  }
+  html.reduce-motion .ld-strip__ink,
+  html.reduce-motion .ld-strip__track {
+    transition: none;
+  }
+}
+
+@keyframes ld-blink {
+  50% { opacity: 0; }
+}
+@keyframes ld-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ld-room-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ld-chip-in {
+  from { opacity: 0; transform: rotate(-6deg) scale(1.16); }
+  to { opacity: 1; transform: rotate(-1.5deg) scale(1); }
+}
+@keyframes ld-jam-in {
+  from { transform: translateX(-14px) rotate(-6deg); }
+  to { transform: none; }
+}
+@keyframes ld-smudge {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes ld-twitch {
+  0% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
+}
+
+/* Wiring: a chip when a navigation click hits a running Press Room (CRITIC 4). */
+.press-notice {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: calc(var(--z-full) + 1);
+  max-width: min(92vw, 420px);
+  margin: 0;
+  padding: 6px 12px;
+  font: 700 13px/1.3 var(--font-ui, 'Franklin Gothic', sans-serif);
+  color: var(--ivory, #fff8ea);
+  background: var(--cocoa, #2b1b12);
+  border: 2px solid var(--cocoa, #2b1b12);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 rgba(43, 27, 18, 0.35);
+  pointer-events: none;
+}

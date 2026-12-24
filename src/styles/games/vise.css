@@ -1,0 +1,180 @@
+/* games/vise.css: Cabinet 3, the Wrapping Vise. Hard offset shadows only, no blur, no gradients on surfaces. */
+@layer components {
+  .vise { --vi-ink: #2b1b12; --vi-gold: #b98a3e; --vi-gold-hi: #ddba72; --vi-gold-lo: #7c5a24; position: relative; color: var(--vi-ink); font-family: var(--font-sans); }
+  .vise__body { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .vise__body { grid-template-columns: minmax(0, 1fr) minmax(290px, 310px); align-items: start; justify-content: center; } }
+  .vise__cabinet { position: relative; display: grid; gap: 0; background: #5a3a28; border: 4px solid var(--vi-ink); box-shadow: 5px 6px 0 rgba(43, 27, 18, 0.35); }
+
+  /* the window */
+  .vise-window { position: relative; background: #3b2618; border-bottom: 4px solid var(--vi-ink); overflow: hidden; min-height: 300px; }
+  .vise-window__valance { display: block; width: 100%; height: 36px; position: relative; z-index: 3; }
+  .vise-stage { position: relative; width: 100%; aspect-ratio: 400 / 330; max-height: 560px; margin: -6px auto 0; overflow: hidden; background: #1c120c; }
+  .vise-stage__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vise-hit { position: absolute; transform: translate(-50%, -50%); background: transparent; border: 0; padding: 0; cursor: pointer; border-radius: 4px; z-index: 2; touch-action: none; }
+  .vise-hit:focus-visible { outline: 3px dashed var(--vi-gold-hi); outline-offset: 2px; }
+  .vise-hit.is-bow { min-width: 44px; min-height: 44px; }
+  .vise-cookie-tag { position: absolute; left: 58%; top: 20%; margin: 0; padding: 6px 10px; background: #fbf6ea; border: 2px solid var(--vi-ink); box-shadow: 2px 3px 0 rgba(43, 27, 18, 0.35); font-size: 13px; line-height: 1.2; transform: rotate(4deg); max-width: 30%; z-index: 2; }
+
+  /* svg motion */
+  .vise-jar { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 700ms cubic-bezier(0.3, 1.2, 0.5, 1), opacity 500ms; }
+  .vise-jar.is-up { transform: translateY(-320px); opacity: 0.2; }
+  .vise-jar.is-down { transform: none; opacity: 1; }
+  .vise-jar.is-reduced { transition: none; }
+  .vise-jar.is-reduced.is-up { opacity: 0; transform: none; }
+  .vise-lid, .vise-bow, .vise-strip, .vise-knot, .vise-paddle, .vise-oldbox, .vise-rise, .vise-gift, .vise-cookie, .vise-burst-bit, .vise-rim-spin, .vise-tag-swing { transform-box: fill-box; transform-origin: 50% 50%; }
+  .vise-lid { transition: transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1), opacity 240ms; }
+  .vise-lid.is-lift { transform: translateY(-14px) rotate(-3deg); }
+  .vise-lid.is-leaving { transform: translateY(-120px) rotate(14deg); opacity: 0; transition-duration: 460ms; }
+  .vise-lid.is-off { opacity: 0; }
+  .vise-lid.is-reduced { transition: none; }
+  .vise-bow { transition: transform 200ms; }
+  .vise-bow-pulse { animation: vise-pulse 260ms ease-out; }
+  .vise-bow-wobble { animation: vise-wobble 520ms ease-out; }
+  .vise-knot { animation: vise-pop 220ms cubic-bezier(0.3, 1.8, 0.5, 1); }
+  .vise-strip { transition: transform 300ms, opacity 300ms; }
+  .vise-strip.is-peeled { transform: translateY(-26px) rotate(-18deg); opacity: 0; }
+  .vise-strip.is-slap { animation: vise-slap 260ms ease-out; }
+  .vise-strip.is-reduced { transition: none; }
+  .vise-ribbon-leave { animation: vise-leave 520ms ease-in forwards; transform-box: fill-box; }
+  .vise-fade-out { animation: vise-fadeout 300ms forwards; }
+  .vise-fade-in { animation: vise-fadein 400ms both; }
+  .vise-gift.is-hop { animation: vise-hop 360ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+  .vise-gift.is-jolt { animation: vise-jolt 300ms ease-out; }
+  .vise-oldbox.is-drop { animation: vise-sink 620ms ease-in forwards; }
+  .vise-oldbox.is-rise { animation: vise-hold 600ms forwards; }
+  .vise-rise.is-rise { animation: vise-rise 700ms cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+  .vise-rise.is-drop { animation: vise-fadein 200ms both; }
+  .vise-cookie { animation: vise-pop 500ms cubic-bezier(0.3, 1.8, 0.5, 1) both; }
+  .vise-stamp-slam { animation: vise-slam 300ms cubic-bezier(0.3, 1.6, 0.6, 1) both; }
+  .vise-tag-swing { transform-origin: 50% 0; animation: vise-swing 700ms ease-out; }
+  .vise-rim-spin { transform-origin: 200px 282px; transform-box: view-box; animation: vise-rim 700ms ease-out; }
+  .vise-burst-bit { animation: vise-burst 700ms ease-out forwards; }
+  .vise-paddle { transform-origin: 50% 100%; animation: vise-paddle 360ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  .vise-judge.is-walking .vise-judge__leg.is-l { animation: vise-step 320ms ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+  .vise-judge.is-walking .vise-judge__leg.is-r { animation: vise-step 320ms ease-in-out infinite alternate-reverse; transform-box: fill-box; transform-origin: 50% 0; }
+  .vise.is-reduced *, .reduce-motion .vise * { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+
+  /* shelf: tape measure and judge */
+  .vise-shelf { position: relative; padding: 24px 14px 6px; background: #5a3a28; border-top: 4px solid var(--vi-ink); }
+  .vise-tape { position: relative; height: 44px; margin-right: 34px; }
+  .vise-tape__groove { position: absolute; left: 0; right: 0; top: 10px; height: 26px; background: #2b1b12; border: 2px solid var(--vi-ink); }
+  .vise-tape__stop { position: absolute; right: -32px; top: 12px; font: 400 12px var(--font-typed); color: #ddba72; }
+  .vise-tape__reveal { position: absolute; left: 0; top: 10px; height: 26px; width: calc(var(--p) * 1%); overflow: hidden; background: #c29a6b; border: 2px solid var(--vi-ink); border-left: 0; transition: width 380ms cubic-bezier(0.3, 1.2, 0.5, 1); }
+  .vise-tape.is-snapping .vise-tape__reveal { transition: width 120ms cubic-bezier(0.8, 0, 1, 0.6); }
+  .vise-tape__strip { position: absolute; left: 0; top: 0; height: 100%; width: calc(10000% / max(var(--p), 1)); }
+  .vise-tape__tick { position: absolute; bottom: 0; width: 1.5px; height: 6px; background: var(--vi-ink); }
+  .vise-tape__tick.is-mid { height: 10px; }
+  .vise-tape__tick.is-major { height: 14px; }
+  .vise-tape__num { position: absolute; top: 1px; font: 400 10px var(--font-typed); transform: translateX(3px); color: var(--vi-ink); }
+  .vise-tape__num.is-odd { display: none; }
+  .vise-tape__hook { position: absolute; left: calc(var(--p) * 1%); top: 6px; width: 8px; height: 34px; margin-left: -2px; background: #b98a3e; border: 2px solid var(--vi-ink); transition: left 380ms cubic-bezier(0.3, 1.2, 0.5, 1); }
+  .vise-tape.is-snapping .vise-tape__hook { transition: left 120ms cubic-bezier(0.8, 0, 1, 0.6); }
+  .vise-tape__casewrap { position: absolute; left: -14px; top: 4px; }
+  .vise-tape__case { display: block; width: 18px; height: 38px; background: #7c5a24; border: 2px solid var(--vi-ink); box-shadow: 2px 2px 0 var(--color-cocoa); }
+  .vise-judgetrack { position: relative; height: 0; margin: 0 48px 0 14px; }
+  .vise-judgetrack__pos { position: absolute; left: calc(var(--p) * 1%); bottom: 36px; width: 0; transition: left 380ms cubic-bezier(0.3, 1.2, 0.5, 1); display: flex; justify-content: center; }
+  .vise-judge-fig { display: block; flex: none; width: auto; height: 62px; }
+  .vise-say { position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); margin: 0; width: max-content; max-width: 220px; padding: 5px 9px; background: #fbf6ea; border: 2px solid var(--vi-ink); box-shadow: 2px 3px 0 rgba(43, 27, 18, 0.35); font-size: 13px; line-height: 1.25; z-index: 4; animation: vise-fadein 200ms both; }
+  .vise-say.is-right { left: 0; transform: none; }
+  .vise-say.is-left { left: auto; right: 0; transform: none; }
+
+  /* status line, start card */
+  .vise-status { position: relative; margin: 0; padding: 10px 14px; min-height: 44px; background: #fbf6ea; border-top: 3px solid var(--vi-ink); font: 400 15px/1.3 var(--font-typed); }
+  .vise-status__text { display: block; animation: vise-fadein 250ms both; }
+  .vise-start { position: absolute; inset: 36px 0 0; z-index: 5; display: grid; place-content: center; gap: 8px; padding: 20px; text-align: center; background: rgba(28, 18, 12, 0.86); color: #f4ead5; }
+  .vise-start__kicker { margin: 0; font: 400 12px var(--font-fell-sc); letter-spacing: 0.2em; color: #ddba72; }
+  .vise-start__title { margin: 0; font: 400 clamp(26px, 5vw, 40px) / 1.05 var(--font-wood); }
+  .vise-start__body { margin: 0 auto; max-width: 34ch; font: 400 16px/1.35 var(--font-fell); }
+  .vise-start__note, .vise-start__reduced { margin: 0; font-size: 13px; color: #ddba72; }
+
+  /* brass plate */
+  .vise-plate { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 12px 14px; background: #7c5a24; border-top: 0; }
+  .vise-dial { position: relative; flex: none; }
+  .vise-dial__needle { transform-origin: 50px 50px; transition: transform 900ms linear; }
+  .vise-dial__digits { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 400 12px var(--font-typed); color: var(--vi-ink); }
+  .vise-dial.is-late .vise-dial__digits { color: #b23a30; }
+  .vise-dial.is-frozen .vise-dial__needle { transition: none; }
+  .vise-pips { display: grid; justify-items: center; gap: 2px; }
+  .vise-plate__engraved { font: 400 11px var(--font-fell-sc); letter-spacing: 0.14em; text-transform: uppercase; color: #2b1b12; text-shadow: 0 1px 0 #ddba72; font-weight: 700; }
+  .vise-plate__stat { display: grid; gap: 2px; justify-items: center; }
+  .vise-plate__count { padding: 2px 10px; background: #1c120c; color: #ddba72; border: 2px solid var(--vi-ink); font: 400 20px var(--font-typed); min-width: 44px; text-align: center; }
+  .vise-plate__keys { display: flex; gap: 10px; margin-left: auto; align-items: center; }
+  .vise-push { position: relative; display: grid; justify-items: center; gap: 4px; background: none; border: 0; padding: 0; cursor: pointer; }
+  .vise-push__face { width: 56px; height: 56px; border-radius: 50%; background: #b23a30; border: 3px solid var(--vi-ink); box-shadow: 0 5px 0 #6b1e2b, 0 5px 0 2px var(--vi-ink); transition: transform 90ms, box-shadow 90ms; }
+  .vise-push:active .vise-push__face { transform: translateY(4px); box-shadow: 0 1px 0 #6b1e2b, 0 1px 0 2px var(--vi-ink); }
+  .vise-push__slip { padding: 1px 7px; background: #fbf6ea; border: 1.5px solid var(--vi-ink); font: 400 11px var(--font-typed); }
+  .vise-key, .vise-exit, .vise-stampbtn { min-height: 44px; padding: 6px 14px; background: #fbf6ea; border: 2px solid var(--vi-ink); box-shadow: 3px 3px 0 var(--vi-ink); font: 400 13px var(--font-typed); color: var(--vi-ink); cursor: pointer; }
+  .vise-key:active, .vise-stampbtn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--vi-ink); }
+  /* brass plate buttons (same family as the other cabinets' ui-kit brass keys) */
+  .vise-key, .vise-exit { background: var(--vi-gold); color: var(--vi-ink); border: 2px solid var(--vi-ink); box-shadow: inset 0 2px 0 var(--vi-gold-hi), inset 0 -3px 0 var(--vi-gold-lo), 3px 3px 0 var(--vi-ink); font: 700 12px var(--font-fell-sc); letter-spacing: 0.12em; text-transform: uppercase; text-shadow: 0 1px 0 var(--vi-gold-hi); }
+  .vise-key:active, .vise-exit:active { transform: translate(2px, 2px); box-shadow: inset 0 2px 0 var(--vi-gold-hi), 1px 1px 0 var(--vi-ink); }
+  .vise-exit { text-decoration: none; padding: 6px 12px; max-width: 100%; text-align: center; }
+  .vise-stampbtn { font-family: var(--font-fell-sc); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+  .vise-key:focus-visible, .vise-push:focus-visible, .vise-exit:focus-visible, .vise-stampbtn:focus-visible, .vise-textlink:focus-visible { outline: 3px dashed #fbf6ea; outline-offset: 3px; }
+  .vise-textlink { background: none; border: 0; min-height: 44px; padding: 0 8px; font: 400 13px var(--font-typed); text-decoration: underline; cursor: pointer; color: var(--vi-ink); }
+
+  /* instruction card in a brass holder */
+  .vise-card { display: grid; gap: 6px; }
+  .vise-card__holder { position: relative; padding: 14px 12px 8px; background: #b98a3e; border: 3px solid var(--vi-ink); box-shadow: 3px 4px 0 rgba(43, 27, 18, 0.35); }
+  .vise-screw { position: absolute; top: 4px; width: 7px; height: 7px; border-radius: 50%; background: #7c5a24; border: 1.5px solid var(--vi-ink); }
+  .vise-screw.is-tl { left: 5px; } .vise-screw.is-tr { right: 5px; }
+  .vise-card__paper { padding: 10px 12px; background: #f4ead5; border: 2px solid var(--vi-ink); font: 400 12.5px/1.35 var(--font-typed); }
+  .vise-card__head { margin: 0 0 6px; font: 400 15px var(--font-wood); text-transform: uppercase; }
+  .vise-card__list { margin: 0; padding-left: 18px; }
+  .vise-card__rule { margin: 8px 0 0; padding-top: 6px; border-top: 1.5px dashed var(--vi-ink); font-style: italic; }
+  .vise-card__plate { margin: 6px 0 0; text-align: center; font: 400 10px var(--font-fell-sc); letter-spacing: 0.16em; text-transform: uppercase; color: #2b1b12; }
+  .vise-card__note { margin: 0; font-size: 12px; color: #5a3a28; }
+
+  /* in-window press jam */
+  .vise-jam { position: absolute; inset: 36px 0 0; z-index: 6; display: grid; align-content: center; gap: 10px; padding: 18px; background: #e6d6b5; text-align: center; animation: vise-fadein 250ms both; }
+  .vise-jam__kicker { margin: 0; font: 400 11px var(--font-fell-sc); letter-spacing: 0.18em; text-transform: uppercase; }
+  .vise-jam__title { margin: 0; font: 400 clamp(20px, 4vw, 30px) / 1.1 var(--font-wood); }
+  .vise-jam__strip { position: relative; margin: 4px auto; width: min(100%, 520px); height: 44px; background: #fbf6ea; border: 3px solid var(--vi-ink); overflow: visible; }
+  .vise-jam__strip.is-twitch { animation: vise-jolt 120ms; }
+  .vise-jam__task { position: absolute; inset: 0; display: grid; place-items: center; font: 400 14px var(--font-typed); }
+  .vise-jam__ink { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v) * 1%); overflow: hidden; background: #1f3d2b; }
+  .vise-jam__inkin { position: absolute; left: 0; top: 0; bottom: 0; width: calc(10000% / max(var(--v), 1)); }
+  .vise-jam__task.is-snow { color: #fbf6ea; }
+  .vise-jam__tab { position: absolute; right: -9px; top: 7px; width: 18px; height: 30px; fill: #b23a30; stroke: var(--vi-ink); }
+  .vise-jam__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: min(100%, 520px); margin: 0 auto; }
+  .vise-jam__line { margin: 0; font: italic 400 14px var(--font-fell); text-align: left; }
+  .vise-jam__pct { font: 400 30px var(--font-wood); }
+  .vise-jam.is-hang .vise-jam__pct { color: #b23a30; }
+  .vise-chip { justify-self: center; padding: 3px 10px; background: #1c120c; color: #ddba72; border: 2px solid var(--vi-ink); font: 400 13px var(--font-typed); opacity: 0; }
+  .vise-chip.is-on { opacity: 1; }
+
+  /* result ticket */
+  .vise-ticketlayer { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 14px; background: rgba(28, 18, 12, 0.78); overflow: auto; }
+  .vise-ticket { width: min(100%, 420px); padding: 16px 18px; background: #f4ead5; border: 3px solid var(--vi-ink); box-shadow: 5px 6px 0 var(--color-cocoa); display: grid; gap: 10px; font-family: var(--font-typed); animation: vise-fadein 260ms both; }
+  .vise-ticket.is-lost { background: #e6d6b5; }
+  .vise-ticket__head { border-bottom: 2px dashed var(--vi-ink); padding-bottom: 8px; }
+  .vise-ticket__name { margin: 0; font: 400 22px var(--font-wood); text-transform: uppercase; }
+  .vise-ticket__sub { margin: 2px 0 0; font-size: 12px; }
+  .vise-ticket__verdict { margin: 0; font: italic 400 17px/1.3 var(--font-fell); }
+  .vise-ticket__fields { margin: 0; display: grid; gap: 3px; font-size: 13px; }
+  .vise-ticket__fields > div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--vi-ink); }
+  .vise-ticket__fields dt, .vise-ticket__fields dd { margin: 0; }
+  .vise-ticket__foot { display: flex; justify-content: space-between; align-items: end; gap: 10px; }
+  .vise-ticket__title { margin: 0; font: 400 14px var(--font-fell-sc); }
+  .vise-ticket__score { margin: 0; font: 400 34px var(--font-wood); }
+  .vise-ticket__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+}
+
+@keyframes vise-fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vise-fadeout { to { opacity: 0; } }
+@keyframes vise-pulse { 40% { transform: scale(1.12); } }
+@keyframes vise-wobble { 20% { transform: rotate(-9deg); } 50% { transform: rotate(6deg); } 80% { transform: rotate(-2deg); } }
+@keyframes vise-pop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes vise-slap { from { transform: translateY(-18px) scale(1.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes vise-leave { to { transform: translateY(-90px) rotate(10deg); opacity: 0; } }
+@keyframes vise-hop { 40% { transform: translateY(-16px); } }
+@keyframes vise-jolt { 25% { transform: translateX(-5px); } 55% { transform: translateX(4px); } 80% { transform: translateX(-2px); } }
+@keyframes vise-sink { to { transform: translateY(40px); opacity: 0; } }
+@keyframes vise-hold { to { transform: none; } }
+@keyframes vise-rise { from { transform: translateY(140px); } to { transform: none; } }
+@keyframes vise-slam { from { transform: translateY(-40px) scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes vise-swing { 25% { transform: rotate(14deg); } 60% { transform: rotate(-8deg); } }
+@keyframes vise-rim { to { transform: rotate(0deg); } from { transform: rotate(-14deg); } }
+@keyframes vise-burst { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--bx), var(--by)) rotate(var(--br)); opacity: 0; } }
+@keyframes vise-paddle { from { transform: translateY(60px) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes vise-step { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }

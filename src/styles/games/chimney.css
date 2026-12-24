@@ -1,0 +1,423 @@
+/* games/chimney.css: The Chimney Drop. Walnut upright, brass instruments, kraft card. Owner in scratchpad/v2-build/CONTRACT.md. */
+@layer components {
+  .chim-cab {
+    --chim-ink: var(--color-cocoa);
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+    color: var(--color-snow);
+    background: var(--tile-wood), var(--color-walnut);
+    border: 2px solid var(--chim-ink);
+    border-radius: 14px 14px 6px 6px;
+    box-shadow: inset 0 0 0 3px var(--color-saddle), inset 0 0 0 5px var(--chim-ink), 6px 8px 0 rgb(43 27 18 / 0.35);
+    padding: 12px 14px 16px;
+    isolation: isolate;
+  }
+  .chim-cab__marquee {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px 6px;
+    margin: 0 0 12px;
+    background: var(--color-night);
+    border: 2px solid var(--chim-ink);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--color-gold-lo);
+    overflow: hidden;
+  }
+  .chim-cab__bulbs {
+    position: absolute;
+    inset: 4px 8px;
+    border-block: 4px dotted var(--color-gold-hi);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .chim-cab__the { font-family: var(--font-script); color: var(--color-gold-hi); font-size: 22px; }
+  .chim-cab__name { font-family: var(--font-wood); color: var(--color-snow); letter-spacing: 0.06em; font-size: clamp(20px, 3.4vw, 34px); text-shadow: 3px 3px 0 var(--color-red); }
+  .chim-cab__body { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; align-items: start; }
+  .chim-cab__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+  .chim-cab__side { display: grid; gap: 14px; align-content: start; }
+  @media (max-width: 900px) {
+    .chim-cab__body { grid-template-columns: minmax(0, 1fr); }
+    .chim-cab { padding: 8px 8px 12px; }
+  }
+
+  /* --- face labels and the HUD strip --- */
+  .chim-face-label {
+    display: block;
+    font: 800 10px/1 var(--font-sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold-hi);
+    margin-bottom: 4px;
+  }
+  .chim-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 10px 14px 8px;
+    background: var(--color-umber);
+    border: 2px solid var(--chim-ink);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--color-saddle);
+  }
+  .chim-hud__santa { margin-block: -2px 0; }
+  .chim-hud[data-mode='narrow'] { padding: 8px 10px; gap: 8px 10px; }
+  .chim-odo { position: relative; }
+  .chim-odo__bezel {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    background: var(--color-gold);
+    border: 2px solid var(--chim-ink);
+    border-radius: 5px;
+    box-shadow: inset 2px 2px 0 var(--color-gold-hi), inset -2px -2px 0 var(--color-gold-lo);
+  }
+  .chim-odo__wheel {
+    display: block;
+    width: 28px;
+    height: 40px;
+    overflow: hidden;
+    background: var(--color-snow);
+    border: 1.5px solid var(--chim-ink);
+    box-shadow: inset 0 6px 6px -4px rgb(43 27 18 / 0.45), inset 0 -6px 6px -4px rgb(43 27 18 / 0.45);
+  }
+  .chim-odo__strip { display: block; height: 800px; }
+  .chim-odo__strip[data-anim] { transition: transform 260ms var(--ease-paper); }
+  .chim-odo__strip > span {
+    display: block;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    font: 700 28px/40px var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-cocoa);
+  }
+  .chim-proof {
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 14px;
+    display: grid;
+    gap: 2px;
+    width: 140px;
+    padding: 2px 4px 4px;
+    transform: rotate(-3deg);
+    background: var(--color-aged);
+    color: var(--color-cocoa);
+    border: 1px solid var(--chim-ink);
+    box-shadow: 2px 2px 0 rgb(43 27 18 / 0.4);
+    animation: chim-proof-in 220ms var(--ease-paper);
+    z-index: 3;
+  }
+  .chim-proof__old { position: relative; font: 700 13px/1.2 var(--font-sans); width: max-content; padding-inline: 3px; }
+  .chim-proof__strike { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .chim-proof__caret { position: absolute; left: 3px; top: -8px; width: 10px; height: 8px; }
+  .chim-proof__ins { position: absolute; right: 4px; top: 0; font: 700 13px/1 var(--font-hand); color: var(--color-red); }
+  .chim-proof__line { font: 600 11px/1.25 var(--font-hand); color: var(--color-red); margin-top: 8px; }
+  .chim-hud[data-mode='narrow'] .chim-proof { left: auto; right: -4px; top: 100%; }
+  .chim-timer, .chim-candles, .chim-target { text-align: center; }
+  .chim-timer__needle { transform-origin: 50px 50px; transform-box: view-box; }
+  .chim-candles__row { display: inline-flex; gap: 6px; padding: 2px 4px; }
+  .chim-candle { display: inline-block; line-height: 0; transition: transform 200ms var(--ease-paper); }
+  .chim-candle[data-out] { transform: translateY(2px); }
+  .chim-enamel {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 92px;
+    height: 48px;
+    padding-inline: 10px;
+    background: var(--color-snow);
+    border: 2px solid var(--chim-ink);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--color-snow), inset 0 0 0 3px var(--color-ice-lo);
+  }
+  .chim-target__num { font: 400 30px/1 var(--font-wood); color: var(--color-cocoa); }
+  .chim-target__strike { position: absolute; inset: 14px 8px; width: calc(100% - 16px); height: calc(100% - 28px); }
+  .chim-target__new { position: absolute; right: -8px; top: -9px; padding: 0 5px; transform: rotate(6deg); background: var(--color-snow); border: 1px solid var(--chim-ink); font: 700 22px/1.1 var(--font-hand); color: var(--color-red); }
+
+  /* --- Santa porthole and scroll --- */
+  .chim-santa { position: relative; }
+  .chim-port { position: relative; }
+  .chim-port__inside { position: absolute; inset: 15% 15% 15% 15%; border-radius: 50%; overflow: hidden; background: var(--color-forest); }
+  .chim-port__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .chim-scroll {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 180px;
+    transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .chim-scroll__paper {
+    padding: 6px 10px 7px;
+    background: var(--color-aged);
+    border: 1.5px solid var(--chim-ink);
+    border-radius: 3px;
+    box-shadow: 0 3px 0 rgb(43 27 18 / 0.4);
+    transform-origin: top center;
+    animation: chim-unroll 260ms var(--ease-paper);
+  }
+  .chim-scroll__text { margin: 0; font: italic 400 14px/1.25 var(--font-fell); color: var(--color-cocoa); text-align: center; }
+  .chim-hud[data-mode='narrow'] .chim-scroll { left: auto; right: 0; transform: none; width: 150px; }
+
+  /* --- sensitivity dial and control plate --- */
+  .chim-dial { line-height: 0; }
+  .chim-dial__knob { transition: transform 160ms steps(4, end); }
+  .chim-lamp__glass { fill: var(--color-brick); opacity: 0.55; }
+  .chim-lamp__glow { opacity: 0; }
+  .chim-lamp--on .chim-lamp__glass { fill: var(--color-red); opacity: 1; }
+  .chim-lamp--on .chim-lamp__glow { opacity: 1; }
+  .chim-dial[data-lit] .chim-lamp--on { animation: chim-blink 0.7s steps(1, end) infinite; }
+  .chim-plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 5vw, 48px);
+    padding: 10px 12px;
+    background: var(--color-umber);
+    border: 2px solid var(--chim-ink);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--color-saddle);
+  }
+  .chim-key {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--color-gold-lo);
+    border: 2px solid var(--chim-ink);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    box-shadow: 0 4px 0 var(--chim-ink);
+  }
+  .chim-key__face {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    color: var(--color-cocoa);
+    background: var(--color-gold);
+    box-shadow: inset 3px 3px 0 var(--color-gold-hi), inset -3px -3px 0 var(--color-gold-lo);
+    transition: transform 80ms steps(2, end);
+  }
+  .chim-dial svg { max-width: 100%; height: auto; }
+  @media (max-width: 520px) {
+    .chim-plate { flex-wrap: wrap; gap: 10px 56px; padding: 10px 8px 12px; }
+    .chim-plate > .chim-dial { order: -1; flex: 0 0 100%; display: flex; justify-content: center; }
+    .chim-key { width: 64px; height: 64px; }
+  }
+  .chim-key:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--chim-ink); }
+  .chim-key:focus-visible, .chim-exit:focus-visible, .chim-window__glass:focus-visible { outline: 3px solid var(--color-gold-hi); outline-offset: 3px; }
+
+  /* --- the window --- */
+  .chim-window__frame {
+    position: relative;
+    padding: 10px;
+    background: var(--color-gold);
+    border: 2px solid var(--chim-ink);
+    border-radius: 8px;
+    box-shadow: inset 2px 2px 0 var(--color-gold-hi), inset -2px -2px 0 var(--color-gold-lo);
+  }
+  .chim-window__glass {
+    position: relative;
+    width: 100%;
+    margin-inline: auto;
+    overflow: hidden;
+    background: var(--color-pine);
+    border: 2px solid var(--chim-ink);
+    border-radius: 3px;
+    outline-offset: 0;
+    container-type: inline-size;
+  }
+  .chim-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: none; }
+  .chim-canvas:not([data-active]) { cursor: default; }
+  .chim-window__slot { position: absolute; left: 50%; bottom: -3px; width: 36%; height: 6px; transform: translateX(-50%); background: var(--color-night); border-radius: 3px; }
+  .chim-screw { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--color-gold-lo); border: 1px solid var(--chim-ink); }
+  .chim-screw--tl { left: 4px; top: 4px; } .chim-screw--tr { right: 4px; top: 4px; }
+  .chim-screw--bl { left: 4px; bottom: 4px; } .chim-screw--br { right: 4px; bottom: 4px; }
+  .chim-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+  .chim-overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; background: rgb(19 42 30 / 0.72); overflow: auto; z-index: 5; }
+  .chim-overlay--result { background: rgb(19 42 30 / 0.82); }
+
+  /* --- ready card --- */
+  .chim-ready { width: min(100%, 440px); }
+  .chim-ready__card {
+    padding: 14px 18px 12px;
+    text-align: center;
+    color: var(--color-cocoa);
+    background: var(--color-aged);
+    border: 2px solid var(--chim-ink);
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 4px var(--color-aged), inset 0 0 0 5px var(--color-walnut), 4px 5px 0 rgb(43 27 18 / 0.45);
+  }
+  .chim-ready__kicker { margin: 0; font: 800 10px/1.2 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-saddle); }
+  .chim-ready__title { margin: 4px 0 2px; font: 400 clamp(24px, 6cqw, 34px)/1.05 var(--font-wood); color: var(--color-red); text-shadow: 2px 2px 0 var(--color-cocoa); }
+  .chim-ready__strap { margin: 0 0 8px; font: italic 400 15px/1.3 var(--font-fell); }
+  .chim-ready__rules { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 3px; font: 400 13px/1.3 var(--font-typed); text-transform: uppercase; }
+  .chim-correct { position: relative; display: inline-block; text-decoration: line-through var(--color-red) 2px; }
+  .chim-correct__new { margin-left: 6px; font: 700 18px/1 var(--font-hand); color: var(--color-red); text-decoration: none; display: inline-block; }
+  .chim-ready__mercy { margin: 0 0 6px; font: 600 13px/1.3 var(--font-hand); color: var(--color-red); }
+  .chim-ready__reduced { margin: 0 0 6px; font: 400 12px/1.3 var(--font-typed); }
+  .chim-ready__go { display: flex; justify-content: center; margin: 6px 0 2px; }
+  .chim-ready__best { margin: 6px 0 0; font: italic 400 13px/1 var(--font-fell); color: var(--color-saddle); }
+  .chim-window[data-mode='narrow'] .chim-ready__rules { font-size: 11.5px; }
+  /* Small phones: a compact card so START lands inside the window, above the sack controls. */
+  @media (max-width: 400px) {
+    .chim-window[data-mode='narrow'] .chim-ready__card { padding: 8px 10px 8px; }
+    .chim-window[data-mode='narrow'] .chim-ready__kicker, .chim-window[data-mode='narrow'] .chim-ready__strap { display: none; }
+    .chim-window[data-mode='narrow'] .chim-ready__title { font-size: 20px; margin: 0 0 4px; }
+    .chim-window[data-mode='narrow'] .chim-ready__rules { font-size: 10.5px; gap: 1px; margin-bottom: 4px; }
+    .chim-window[data-mode='narrow'] .chim-ready__go { margin: 2px 0 0; }
+  }
+
+  /* --- 3-2-1, banner, tape --- */
+  .chim-count { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; pointer-events: none; }
+  .chim-count__num {
+    font: 400 clamp(110px, 38cqw, 200px)/1 var(--font-wood);
+    color: var(--color-red);
+    -webkit-text-stroke: 3px var(--color-cocoa);
+    paint-order: stroke fill;
+    text-shadow: 6px 6px 0 var(--color-cocoa);
+    transform: rotate(-6deg);
+    animation: chim-stamp 520ms var(--ease-paper) both;
+  }
+  .chim-banner { position: absolute; left: 0; right: 0; top: 10px; display: flex; justify-content: center; z-index: 6; pointer-events: none; perspective: 700px; }
+  .chim-banner__card { position: relative; display: grid; transform-style: preserve-3d; transition: transform 420ms var(--ease-paper); }
+  .chim-banner__card[data-flipped] { transform: rotateX(180deg); }
+  .chim-banner__face {
+    grid-area: 1 / 1;
+    padding: 5px 16px;
+    backface-visibility: hidden;
+    font: 400 clamp(14px, 3.6cqw, 24px)/1.1 var(--font-wood);
+    letter-spacing: 0.04em;
+    color: var(--color-cocoa);
+    background: var(--color-gold-hi);
+    border: 2px solid var(--chim-ink);
+    box-shadow: 3px 3px 0 var(--chim-ink);
+    white-space: nowrap;
+  }
+  .chim-banner__face--back { transform: rotateX(180deg); background: var(--color-red); color: var(--color-snow); }
+  .chim-tape {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    max-width: 90%;
+    margin: 0;
+    padding: 5px 14px 6px;
+    transform: translateX(-50%) rotate(-1deg);
+    background: var(--color-buff);
+    color: var(--color-cocoa);
+    font: 400 13px/1.25 var(--font-typed);
+    text-align: center;
+    border: 1px solid var(--chim-ink);
+    box-shadow: 2px 2px 0 rgb(43 27 18 / 0.5);
+    clip-path: polygon(0 0, 100% 0, 100% 84%, 97% 100%, 94% 84%, 91% 100%, 88% 84%, 85% 100%, 82% 84%, 79% 100%, 76% 84%, 73% 100%, 70% 84%, 67% 100%, 64% 84%, 61% 100%, 58% 84%, 55% 100%, 52% 84%, 49% 100%, 46% 84%, 43% 100%, 40% 84%, 37% 100%, 34% 84%, 31% 100%, 28% 84%, 25% 100%, 22% 84%, 19% 100%, 16% 84%, 13% 100%, 10% 84%, 7% 100%, 4% 84%, 0 100%);
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  /* --- result ticket --- */
+  .chim-ticket { width: min(100%, 360px); transform: rotate(-1deg); animation: chim-feed 480ms var(--ease-paper) both; }
+  .chim-ticket__paper {
+    position: relative;
+    padding: 12px 16px 12px;
+    background: var(--color-snow);
+    color: var(--color-cocoa);
+    font-family: var(--font-typed);
+    border: 1.5px solid var(--chim-ink);
+    box-shadow: 4px 5px 0 rgb(43 27 18 / 0.5);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 97% 100%, 94% calc(100% - 7px), 91% 100%, 88% calc(100% - 7px), 85% 100%, 82% calc(100% - 7px), 79% 100%, 76% calc(100% - 7px), 73% 100%, 70% calc(100% - 7px), 67% 100%, 64% calc(100% - 7px), 61% 100%, 58% calc(100% - 7px), 55% 100%, 52% calc(100% - 7px), 49% 100%, 46% calc(100% - 7px), 43% 100%, 40% calc(100% - 7px), 37% 100%, 34% calc(100% - 7px), 31% 100%, 28% calc(100% - 7px), 25% 100%, 22% calc(100% - 7px), 19% 100%, 16% calc(100% - 7px), 13% 100%, 10% calc(100% - 7px), 7% 100%, 4% calc(100% - 7px), 0 100%);
+  }
+  .chim-ticket__head { margin: 0; text-align: center; font: 400 17px/1.1 var(--font-wood); letter-spacing: 0.05em; }
+  .chim-ticket__sub { margin: 2px 0 8px; text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-saddle); border-bottom: 1px dashed var(--color-saddle); padding-bottom: 6px; }
+  .chim-ticket__score { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+  .chim-ticket__score b { font-weight: 400; font-size: 20px; }
+  .chim-ticket__rows { margin: 0 0 6px; display: grid; gap: 1px; font-size: 12px; }
+  .chim-ticket__row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted rgb(90 58 40 / 0.5); }
+  .chim-ticket__row dt, .chim-ticket__row dd { margin: 0; }
+  .chim-ticket__rank { margin: 4px 0; text-align: center; font: italic 400 16px/1.2 var(--font-fell); }
+  .chim-ticket__verdict { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 8px; font-size: 12px; }
+  .chim-rubber {
+    display: inline-block;
+    padding: 2px 8px;
+    transform: rotate(-5deg);
+    font: 400 15px/1.1 var(--font-wood);
+    letter-spacing: 0.06em;
+    color: var(--color-red);
+    border: 2.5px solid var(--color-red);
+    border-radius: 4px;
+    opacity: 0.88;
+    mix-blend-mode: multiply;
+  }
+  .chim-ticket[data-won] .chim-rubber { color: var(--color-spruce); border-color: var(--color-spruce); }
+  .chim-ticket__prize { display: inline-flex; align-items: center; gap: 4px; }
+  .chim-ticket__actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .chim-ticket__sent { margin: 8px 0 0; text-align: center; font: 600 13px/1.3 var(--font-hand); color: var(--color-red); }
+
+  /* --- instruction card and exit --- */
+  .chim-holder { margin: 0; }
+  .chim-holder__frame {
+    position: relative;
+    padding: 14px 12px 12px;
+    background: var(--color-gold);
+    border: 2px solid var(--chim-ink);
+    border-radius: 4px;
+    box-shadow: inset 2px 2px 0 var(--color-gold-hi), inset -2px -2px 0 var(--color-gold-lo);
+  }
+  .chim-holder__clip { position: absolute; top: 4px; width: 18px; height: 7px; background: var(--color-gold-lo); border: 1px solid var(--chim-ink); border-radius: 2px; }
+  .chim-holder__clip--l { left: 10px; } .chim-holder__clip--r { right: 10px; }
+  .chim-card { padding: 10px 12px; background: var(--color-aged); color: var(--color-cocoa); font-family: var(--font-typed); border: 1px solid var(--chim-ink); }
+  .chim-card__title { margin: 0 0 6px; font: 400 14px/1.1 var(--font-wood); letter-spacing: 0.06em; text-align: center; }
+  .chim-card__lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 12.5px; line-height: 1.3; text-transform: uppercase; }
+  .chim-note {
+    position: absolute;
+    right: -6px;
+    bottom: -12px;
+    margin: 0;
+    max-width: 62%;
+    padding: 6px 8px;
+    transform: rotate(4deg);
+    background: var(--color-buff);
+    border: 1px solid var(--chim-ink);
+    box-shadow: 2px 3px 0 rgb(43 27 18 / 0.4);
+    font: 700 13px/1.2 var(--font-hand);
+    color: var(--color-cocoa);
+  }
+  .chim-holder__rule { margin-top: 18px; font: italic 400 12px/1.3 var(--font-fell); color: var(--color-aged); text-align: center; }
+  .chim-exit {
+    justify-self: center;
+    padding: 7px 16px;
+    font: 400 14px/1 var(--font-fell-sc);
+    letter-spacing: 0.06em;
+    color: var(--color-cocoa);
+    background: var(--color-gold);
+    border: 2px solid var(--chim-ink);
+    border-radius: 3px;
+    box-shadow: inset 1.5px 1.5px 0 var(--color-gold-hi), inset -1.5px -1.5px 0 var(--color-gold-lo), 0 3px 0 var(--chim-ink);
+  }
+  .chim-exit:active { transform: translateY(2px); box-shadow: inset 1.5px 1.5px 0 var(--color-gold-hi), 0 1px 0 var(--chim-ink); }
+
+  /* cabinet jolt (applied by the game through a class on the cabinet, never when reduced) */
+  .chim-jolt { animation: chim-jolt 350ms steps(2, end); }
+}
+
+@keyframes chim-proof-in { from { transform: rotate(-3deg) translateY(-6px); opacity: 0; } to { transform: rotate(-3deg); opacity: 1; } }
+@keyframes chim-unroll { from { transform: scaleY(0.1); opacity: 0.4; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes chim-blink { 50% { opacity: 0.35; } }
+@keyframes chim-stamp { from { transform: rotate(-6deg) scale(1.7); opacity: 0; } to { transform: rotate(-6deg) scale(1); opacity: 1; } }
+@keyframes chim-feed { from { transform: translateY(40px) rotate(-1deg); opacity: 0; } to { transform: translateY(0) rotate(-1deg); opacity: 1; } }
+@keyframes chim-jolt { 0% { transform: translate(-5px, 2px); } 50% { transform: translate(5px, -2px); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chim-proof, .chim-scroll__paper, .chim-count__num, .chim-ticket { animation: none; }
+  .chim-banner__card, .chim-odo__strip, .chim-dial__knob { transition: none; }
+}

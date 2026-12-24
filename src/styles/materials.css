@@ -1,0 +1,624 @@
+/*
+ * materials.css: the North Pole Press material library (spec 4, 7.1, 7.5 recipes, 7.12). Owner: design-system.
+ *
+ * Every class here is a physical material: paper stock, brass, enamel, wood, velvet, felt, glass, light,
+ * tape, twine, hazard stripes and ink. Depth comes only from flat colour, hard offset shadows, hatching
+ * and stepped rings. Components compose these classes; utilities still override them (components layer).
+ *
+ * Pseudo-element budget (do not stack two classes that claim the same pseudo on one element):
+ *   ::before  paper-ruled (margin rule), stamp-ink (inner ring), screws
+ *   ::after   enamel-* (gloss), velvet-fringe
+ *
+ * Outer shadows on materials that already carry bevel rings (brass, enamel, wood-frame) go through
+ * --drop (drop-press, drop-paper, drop-lift). A Tailwind shadow-* utility would replace the bevels.
+ */
+
+/* Cursors (spec 7.12): only under a fine pointer, applied below. Hotspots: glove 11 2, mitten 12 4. */
+:root {
+  --cursor-glove: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M11 2.5c1.7 0 3 1.3 3 3V14l1-.2c1.5-.3 2.8.6 3 2l.1.4.6-.1c1.4-.2 2.7.7 2.9 2.1l.1.5.5-.1c1.4-.2 2.7.8 2.8 2.2l.4 4.6c.2 3.2-2 6-5.2 6.5l-3.3.5c-2.4.4-4.8-.6-6.2-2.6L5.3 22c-.9-1.2-.6-2.9.6-3.7 1.1-.8 2.7-.6 3.6.5L8 17V5.5c0-1.7 1.3-3 3-3z' fill='%23FBF6EA' stroke='%232B1B12' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M14 14v4M18 16v3M21.6 18.6v2.8' stroke='%232B1B12' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M10.2 27.6l4.4 1.9' stroke='%23B23A30' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") 11 2, pointer;
+  --cursor-mitten: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M12.2 3.5C16.8 3.4 20.4 7.4 21.8 12.6C22.6 15.6 22.6 19.6 21.8 23.6L9.2 24.4C8.7 23.6 8.4 23 8.3 22.3C6.2 22.2 4.4 20.9 4.1 19C3.8 17.1 5.4 15.6 7.4 15.9L7.5 9.2C7.6 5.8 9.6 3.5 12.2 3.5Z' fill='%23FBF6EA' stroke='%232B1B12' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M8.6 24L22.2 23.2L22.6 29.6L9 30.6Z' fill='%23FBF6EA'/%3E%3Cpath d='M11.7 24V30.4M15.7 23.8V30.2M19.7 23.5V29.9' stroke='%23B23A30' stroke-width='2'/%3E%3Cpath d='M8.6 24L22.2 23.2L22.6 29.6L9 30.6Z' fill='none' stroke='%232B1B12' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 12 4, pointer;
+
+  /* Shared tiles, rasterised once by the browser. */
+  --tile-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='112'%3E%3Cg fill='none' stroke='%233B2618' stroke-width='1.2' stroke-linecap='round' opacity='.9'%3E%3Cpath d='M0 14C60 10 120 20 180 14S270 16 300 14'/%3E%3Cpath d='M0 40C50 36 110 46 170 38S262 43 300 40'/%3E%3Cpath d='M0 68C70 62 124 76 200 66S272 70.4 300 68'/%3E%3Cpath d='M0 94C40 90 110 100 160 92S252 98.8 300 94'/%3E%3Cellipse cx='232' cy='53' rx='9' ry='3.5'/%3E%3Cellipse cx='232' cy='53' rx='4' ry='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  --tile-planks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='56'%3E%3Crect y='54' width='8' height='2' fill='%232B1B12'/%3E%3C/svg%3E");
+  --tile-boards: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='8'%3E%3Crect x='70' width='2' height='8' fill='%232B1B12'/%3E%3C/svg%3E");
+  --tile-velvet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200'%3E%3Cg fill='none'%3E%3Cpath d='M9 0C9 40 6 60 6 100S9 160 9 200' stroke='%238A2B3B' stroke-width='5'/%3E%3Cpath d='M23 0C23 40 20 62 20 100S23 158 23 200' stroke='%234A1520' stroke-width='11'/%3E%3Cpath d='M49 0C49 50 52 70 52 100S49 150 49 200' stroke='%238A2B3B' stroke-width='5'/%3E%3Cpath d='M62 0C62 50 65 72 65 100S62 150 62 200' stroke='%234A1520' stroke-width='9'/%3E%3Cpath d='M89 0C89 40 86 64 86 100S89 160 89 200' stroke='%238A2B3B' stroke-width='4'/%3E%3Cpath d='M103 0C103 40 100 64 100 100S103 160 103 200' stroke='%234A1520' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E");
+  --tile-fringe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='13'%3E%3Crect width='2.5' height='13' fill='%23B98A3E'/%3E%3Crect width='6' height='2' fill='%237C5A24'/%3E%3C/svg%3E");
+  --tile-hazard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FBF6EA'/%3E%3Cpath d='M0 0H12L0 12Z M24 0V12L12 24H0Z' fill='%23B23A30'/%3E%3C/svg%3E");
+  --tile-glint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M9 50C12 29 26 14 47 8C32 18 22 31 17 52Z' fill='%23FBF6EA' fill-opacity='.55'/%3E%3C/svg%3E");
+  --tile-twine-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='6'%3E%3Crect width='5' height='6' fill='%232B1B12'/%3E%3Crect x='1' width='3' height='6' fill='%23C29A6B'/%3E%3Cpath d='M1 1L4 3.8' stroke='%233B2618' stroke-width='1.1'/%3E%3C/svg%3E");
+  --tile-twine-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='5'%3E%3Crect width='6' height='5' fill='%232B1B12'/%3E%3Crect y='1' width='6' height='3' fill='%23C29A6B'/%3E%3Cpath d='M1 4L3.8 1' stroke='%233B2618' stroke-width='1.1'/%3E%3C/svg%3E");
+  --wavy-cocoa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%232B1B12' stroke-width='1.6'/%3E%3C/svg%3E");
+  --wavy-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%23B23A30' stroke-width='1.6'/%3E%3C/svg%3E");
+  --wavy-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%23FBF6EA' stroke-width='1.6'/%3E%3C/svg%3E");
+  --wavy-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%23E07A68' stroke-width='1.6'/%3E%3C/svg%3E");
+  --screw-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='2.9' fill='%23B98A3E' stroke='%232B1B12' stroke-width='.9'/%3E%3Cpath d='M2 4H6' stroke='%232B1B12' stroke-width='1' transform='rotate(24 4 4)'/%3E%3C/svg%3E");
+  --screw-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='2.9' fill='%23B98A3E' stroke='%232B1B12' stroke-width='.9'/%3E%3Cpath d='M2 4H6' stroke='%232B1B12' stroke-width='1' transform='rotate(-38 4 4)'/%3E%3C/svg%3E");
+  --screw-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='2.9' fill='%23B98A3E' stroke='%232B1B12' stroke-width='.9'/%3E%3Cpath d='M2 4H6' stroke='%232B1B12' stroke-width='1' transform='rotate(83 4 4)'/%3E%3C/svg%3E");
+  --screw-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='2.9' fill='%23B98A3E' stroke='%232B1B12' stroke-width='.9'/%3E%3Cpath d='M2 4H6' stroke='%232B1B12' stroke-width='1' transform='rotate(141 4 4)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  /* Palette scrollbars: walnut thumb on aged paper; brass on umber inside dark grounds. */
+  html {
+    scrollbar-color: var(--color-walnut) var(--color-aged);
+  }
+
+  .on-dark {
+    scrollbar-color: var(--color-gold-lo) var(--color-umber);
+  }
+
+  /* The glove for everything you can press; text fields keep the text caret; touch gets nothing. */
+  @media (pointer: fine) {
+    :where(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, label[for], select, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="button"], input[type="submit"], input[type="reset"]) {
+      cursor: var(--cursor-glove);
+    }
+
+    :where(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="number"], input[type="tel"], input[type="url"], input[type="password"], textarea, [contenteditable="true"]) {
+      cursor: text;
+    }
+
+    /* B01 dodge-armed buttons: set data-cursor="mitten" on the element. */
+    [data-cursor="mitten"],
+    [data-cursor="mitten"] * {
+      cursor: var(--cursor-mitten);
+    }
+  }
+}
+
+@layer components {
+  /* ------------------------------------------------------------------ cursors (class form) */
+  @media (pointer: fine) {
+    .cursor-glove {
+      cursor: var(--cursor-glove);
+    }
+
+    .cursor-mitten,
+    .cursor-mitten * {
+      cursor: var(--cursor-mitten);
+    }
+  }
+
+  /* ------------------------------------------------------------------ sheet container (spec 7.1) */
+  .sheet {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .sheet {
+      padding-inline: 24px;
+    }
+  }
+
+  .sheet.sheet-colophon {
+    padding-inline: 20px;
+  }
+
+  /* ------------------------------------------------------------------ grounds (dark rooms) */
+  .ground-night,
+  .ground-pine,
+  .ground-walnut,
+  .ground-velvet,
+  .ground-umber,
+  .ground-forest {
+    background-image: var(--grain-light);
+    color: var(--color-snow);
+  }
+
+  .ground-night { background-color: var(--color-night); }
+  .ground-pine { background-color: var(--color-pine); }
+  .ground-walnut { background-color: var(--color-walnut); }
+  .ground-velvet { background-color: var(--color-velvet-lo); }
+  .ground-umber { background-color: var(--color-umber); }
+  .ground-forest { background-color: var(--color-forest); }
+
+  :is(.ground-night, .ground-pine, .ground-walnut, .ground-velvet, .ground-umber, .ground-forest) :focus-visible {
+    outline-color: var(--color-snow);
+  }
+
+  /* ------------------------------------------------------------------ paper stocks (spec 4.2) */
+  .paper-ivory,
+  .paper-snow,
+  .paper-aged,
+  .paper-buff,
+  .paper-blush,
+  .paper-kraft {
+    background-image: var(--grain);
+    color: var(--color-cocoa);
+  }
+
+  .paper-ivory { background-color: var(--color-ivory); }
+  .paper-snow { background-color: var(--color-snow); }
+  .paper-aged { background-color: var(--color-aged); }
+  .paper-buff { background-color: var(--color-buff); }
+  .paper-blush { background-color: var(--color-blush); }
+  .paper-kraft { background-color: var(--color-kraft); }
+
+  /*
+   * Ruled notepaper: Frost rules every 32 px, a red margin rule at 46 px, text on the rules.
+   * Combine with any paper-* stock for the colour (snow by default).
+   * --rule-offset shifts the rules to meet the first baseline; --margin-rule moves the red rule.
+   */
+  :where(.paper-ruled) {
+    background-color: var(--color-snow);
+  }
+
+  .paper-ruled {
+    position: relative;
+    isolation: isolate;
+    color: var(--color-cocoa);
+    line-height: 32px;
+    background-image: var(--grain), repeating-linear-gradient(180deg, transparent 0 31px, rgb(168 200 214 / 0.9) 31px 32px); /* allow-gradient */
+    background-position: 0 0, 0 var(--rule-offset, 0px);
+  }
+
+  .paper-ruled::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--margin-rule, 46px);
+    width: 2px;
+    background: rgb(178 58 48 / 0.55);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /*
+   * Clipped paper casts its shadow through a sibling (clip-path also clips box-shadow, spec 4.3).
+   *   <div class="relative" style="--clip: polygon(...)">
+   *     <span class="paper-shadow" aria-hidden="true"></span>
+   *     <div class="paper-snow clip-paper relative">...</div>
+   *   </div>
+   */
+  .paper-shadow {
+    position: absolute;
+    inset: 0;
+    background: rgb(43 27 18 / 0.22);
+    transform: translate(4px, 6px);
+    clip-path: var(--clip, none);
+    pointer-events: none;
+  }
+
+  .paper-shadow.paper-shadow-rest {
+    background: rgb(43 27 18 / 0.18);
+    transform: translate(2px, 3px);
+  }
+
+  .clip-paper {
+    clip-path: var(--clip, none);
+  }
+
+  /* Outer shadows for materials that carry bevel rings. */
+  .drop-press { --drop: 3px 3px 0 var(--color-cocoa); }
+  .drop-paper { --drop: 2px 3px 0 rgb(43 27 18 / 0.18); }
+  .drop-lift { --drop: 4px 6px 0 rgb(43 27 18 / 0.22); }
+
+  /* ------------------------------------------------------------------ printed rules */
+  .rule-double {
+    border-bottom: 6px double var(--color-cocoa);
+  }
+
+  .rule-double-top {
+    border-top: 6px double var(--color-cocoa);
+  }
+
+  /* ------------------------------------------------------------------ edges */
+  /* Notched ticket mask (the first gradient whitelist use). Put it on every layer of a ticket; --n is the notch radius. */
+  .notched {
+    --n: 9px;
+    -webkit-mask:
+      radial-gradient(circle at 0 0, transparent var(--n), #2B1B12 calc(var(--n) + 0.5px)) top left / 51% 51% no-repeat, /* allow-gradient */
+      radial-gradient(circle at 100% 0, transparent var(--n), #2B1B12 calc(var(--n) + 0.5px)) top right / 51% 51% no-repeat, /* allow-gradient */
+      radial-gradient(circle at 0 100%, transparent var(--n), #2B1B12 calc(var(--n) + 0.5px)) bottom left / 51% 51% no-repeat, /* allow-gradient */
+      radial-gradient(circle at 100% 100%, transparent var(--n), #2B1B12 calc(var(--n) + 0.5px)) bottom right / 51% 51% no-repeat; /* allow-gradient */
+    mask:
+      radial-gradient(circle at 0 0, transparent var(--n), #2B1B12 calc(var(--n) + 0.5px)) top left / 51% 51% no-repeat, /* allow-gradient */
+      radial-gradient(circle at 100% 0, transparent var(--n), #2B1B12 calc(var(--n) + 0.5px)) top right / 51% 51% no-repeat, /* allow-gradient */
+      radial-gradient(circle at 0 100%, transparent var(--n), #2B1B12 calc(var(--n) + 0.5px)) bottom left / 51% 51% no-repeat, /* allow-gradient */
+      radial-gradient(circle at 100% 100%, transparent var(--n), #2B1B12 calc(var(--n) + 0.5px)) bottom right / 51% 51% no-repeat; /* allow-gradient */
+  }
+
+  /* Airmail chevron border (the third gradient whitelist use): red and Frost bars on snow, 8 px deep. */
+  .airmail-border {
+    border: 8px solid transparent;
+    border-image: repeating-linear-gradient(-45deg, var(--color-red) 0 10px, var(--color-snow) 10px 15px, var(--color-ice) 15px 25px, var(--color-snow) 25px 30px) 8; /* allow-gradient */
+  }
+
+  /* ------------------------------------------------------------------ brass (spec 4.5) */
+  .brass {
+    background-color: var(--color-gold);
+    color: var(--color-umber);
+    border-radius: var(--radius-plate);
+    box-shadow: inset 2px 2px 0 var(--color-gold-hi), inset -2px -2px 0 var(--color-gold-lo), 0 0 0 1.5px var(--color-cocoa), var(--drop, 0 0 transparent);
+  }
+
+  /* Recessed brass: the bevel flips (pressed plates, engraved panels set into a cabinet). */
+  .brass.brass-sunk,
+  .brass-sunk {
+    background-color: var(--color-gold);
+    border-radius: var(--radius-plate);
+    box-shadow: inset 2px 2px 0 var(--color-gold-lo), inset -2px -2px 0 var(--color-gold-hi), 0 0 0 1.5px var(--color-cocoa), var(--drop, 0 0 transparent);
+  }
+
+  .brass-engraved {
+    color: var(--color-umber);
+    text-shadow: 0 1px 0 var(--color-gold-hi);
+  }
+
+  /* Four slotted screw heads, 5 px in from each corner (brass plates, wooden signs). Needs a positioned host. */
+  .screws {
+    position: relative;
+  }
+
+  .screws::before {
+    content: "";
+    position: absolute;
+    inset: var(--screw-inset, 5px);
+    background:
+      var(--screw-a) left top / 8px 8px no-repeat,
+      var(--screw-b) right top / 8px 8px no-repeat,
+      var(--screw-c) left bottom / 8px 8px no-repeat,
+      var(--screw-d) right bottom / 8px 8px no-repeat;
+    pointer-events: none;
+  }
+
+  /* ------------------------------------------------------------------ enamel (spec 4.5) */
+  .enamel,
+  .enamel-red,
+  .enamel-forest,
+  .enamel-snow,
+  .enamel-burgundy,
+  .enamel-ice {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--radius-enamel);
+    background-color: var(--enamel-face, var(--color-red));
+    color: var(--enamel-ink, var(--color-snow));
+    box-shadow: inset 0 0 0 2px var(--enamel-rim, var(--color-snow)), 0 0 0 4px var(--color-gold), 0 0 0 5.5px var(--color-cocoa), var(--drop, 0 0 transparent);
+  }
+
+  /* The gloss: one snow ellipse at 30%, top-left, 40% by 25% of the face. It sits under the label. */
+  :is(.enamel, .enamel-red, .enamel-forest, .enamel-snow, .enamel-burgundy, .enamel-ice)::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    top: 9%;
+    width: 40%;
+    height: 25%;
+    border-radius: 50%;
+    background: var(--color-snow);
+    opacity: var(--enamel-gloss, 0.3);
+    transform: rotate(-10deg);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .enamel-red { --enamel-face: var(--color-red); --enamel-ink: var(--color-snow); }
+  .enamel-forest { --enamel-face: var(--color-forest); --enamel-ink: var(--color-snow); }
+  .enamel-burgundy { --enamel-face: var(--color-burgundy); --enamel-ink: var(--color-snow); }
+  .enamel-ice { --enamel-face: var(--color-ice); --enamel-ink: var(--color-cocoa); --enamel-gloss: 0.45; }
+
+  /* Snow enamel cannot gloss brighter than itself: a Frost rim and an ice-hatched shadow corner instead. */
+  .enamel-snow {
+    --enamel-face: var(--color-snow);
+    --enamel-ink: var(--color-cocoa);
+    --enamel-rim: var(--color-ice);
+    --enamel-gloss: 0;
+  }
+
+  /* ------------------------------------------------------------------ wood (spec 4.5) */
+  .wood {
+    background-color: var(--color-walnut);
+    background-image: var(--tile-wood);
+    background-size: 300px 112px;
+    color: var(--color-snow);
+  }
+
+  /* Planks 56 px tall (shelves, floors, plaques) and boards 72 px wide (doors, crates), seamed with 2 px cocoa. */
+  .wood.wood-planks,
+  .wood-planks {
+    background-color: var(--color-walnut);
+    background-image: var(--tile-wood), var(--tile-planks);
+    background-size: 300px 112px, 8px 56px;
+  }
+
+  .wood.wood-boards,
+  .wood-boards {
+    background-color: var(--color-walnut);
+    background-image: var(--tile-wood), var(--tile-boards);
+    background-size: 300px 112px, 72px 8px;
+  }
+
+  .wood-frame {
+    border: 2.5px solid var(--color-cocoa);
+    border-radius: var(--radius-plate);
+    box-shadow: inset 0 0 0 4px var(--color-umber), var(--drop, 0 0 transparent);
+  }
+
+  /* ------------------------------------------------------------------ velvet and felt (spec 4.5) */
+  .velvet {
+    background-color: var(--color-burgundy);
+    background-image: var(--tile-velvet);
+    background-size: 120px 200px;
+    color: var(--color-snow);
+  }
+
+  /* Gold fringe hanging 13 px below the hem. */
+  .velvet-fringe {
+    position: relative;
+  }
+
+  .velvet-fringe::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 13px;
+    background: var(--tile-fringe) 0 0 / 6px 13px repeat-x;
+    pointer-events: none;
+  }
+
+  .felt {
+    background-color: var(--color-forest);
+    background-image: var(--grain-light);
+    color: var(--color-snow);
+  }
+
+  /* ------------------------------------------------------------------ glass and light (spec 4.5) */
+  /* Frost at 30% with one snow glint lens at 55%. Glass is a flat tint, never a live effect on what is behind it. */
+  .glass-frost {
+    background-color: rgb(168 200 214 / 0.3);
+    background-image: var(--tile-glint);
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: contain;
+    box-shadow: inset 0 0 0 1.5px rgb(95 140 159 / 0.6);
+  }
+
+  /* A pool of lamp light: three stacked flat ellipses in Brass Highlight at 6%, 12% and 18%. Size and place it. */
+  .light-pool {
+    position: absolute;
+    border-radius: 50%;
+    background: rgb(221 186 114 / 0.06);
+    pointer-events: none;
+  }
+
+  .light-pool::before,
+  .light-pool::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .light-pool::before {
+    inset: 14% 11%;
+    background: rgb(221 186 114 / 0.12);
+  }
+
+  .light-pool::after {
+    inset: 30% 24%;
+    background: rgb(221 186 114 / 0.18);
+  }
+
+  /* Stepped glow rings around a bulb, lit window or Rudolph's nose. --glow is an r g b triplet, --ring the step. */
+  .glow-rings {
+    --glow: 221 186 114;
+    --ring: 4px;
+    box-shadow:
+      0 0 0 var(--ring) rgb(var(--glow) / 0.18),
+      0 0 0 calc(var(--ring) * 2) rgb(var(--glow) / 0.12),
+      0 0 0 calc(var(--ring) * 3) rgb(var(--glow) / 0.06);
+  }
+
+  .glow-rings.glow-red {
+    --glow: 207 106 87;
+  }
+
+  /* ------------------------------------------------------------------ tape, twine, hazard */
+  /* Masking tape: aged at 85%, 70 by 22 px, torn short ends, laid at an angle (--tape-rot, default -4deg). */
+  .masking-tape {
+    display: block;
+    width: 70px;
+    height: 22px;
+    background-color: rgb(230 214 181 / 0.85);
+    background-image: var(--grain);
+    box-shadow: inset 0 1px 0 rgb(43 27 18 / 0.07), inset 0 -1px 0 rgb(43 27 18 / 0.07);
+    clip-path: polygon(2px 0, calc(100% - 3px) 0, 100% 4px, calc(100% - 2px) 8px, calc(100% - 0.5px) 12px, calc(100% - 3px) 16px, 100% 19px, calc(100% - 2px) 100%, 3px 100%, 0.5px 18px, 3px 14px, 0 10px, 2.5px 6px, 0 3px);
+    transform: rotate(var(--tape-rot, -4deg));
+    pointer-events: none;
+  }
+
+  /* Twine for hanging tags and signs: kraft over cocoa with an umber twist. Set the length with h-* or w-*. */
+  .twine-v {
+    display: block;
+    width: 5px;
+    background: var(--tile-twine-v) 0 0 / 5px 6px repeat-y;
+  }
+
+  .twine-h {
+    display: block;
+    height: 5px;
+    background: var(--tile-twine-h) 0 0 / 6px 5px repeat-x;
+  }
+
+  /* Hazard stripes: 12 px Postbox Red and Fresh Sheet bars at 45 degrees, from an SVG tile. */
+  .hazard {
+    background-color: var(--color-snow);
+    background-image: var(--tile-hazard);
+    background-size: 34px 34px;
+  }
+
+  /* ------------------------------------------------------------------ ink (spec 4.4) */
+  /* Two-plate misregistration for display type only; --misreg grows with rage. */
+  .misreg {
+    text-shadow: var(--misreg) calc(var(--misreg) * 0.7) 0 rgb(178 58 48 / 0.45);
+  }
+
+  .misreg.misreg-strong,
+  .misreg-strong {
+    text-shadow: var(--misreg) calc(var(--misreg) * 0.7) 0 rgb(178 58 48 / 0.55);
+  }
+
+  /* A hard offset copy of the letters (marquees, wood type): a type block casting its shadow. */
+  .ink-offset {
+    text-shadow: var(--ink-offset, 4px) var(--ink-offset, 4px) 0 var(--color-cocoa);
+  }
+
+  /* Painted letters (signs): about 10% of the paint missing. */
+  .paint-ink {
+    display: inline-block;
+    -webkit-mask: var(--mask-paint);
+    mask: var(--mask-paint);
+  }
+
+  /*
+   * Rubber stamp impression: Postbox Red multiplied into light paper, a 5 px border inside a 2 px outline
+   * 3 px out, Ultra caps, about 20% of the ink missing. Recolour with text-spruce etc. Rotation via --stamp-rot.
+   */
+  .stamp-ink {
+    --stamp-line: 2px;
+    --stamp-gap: 3px;
+    --stamp-border: 5px;
+    position: relative;
+    display: inline-block;
+    color: var(--color-red);
+    border: var(--stamp-line) solid currentColor;
+    padding: calc(var(--stamp-gap) + var(--stamp-border) + 0.16em) calc(var(--stamp-gap) + var(--stamp-border) + 0.34em) calc(var(--stamp-gap) + var(--stamp-border) + 0.06em);
+    font-family: var(--font-wood);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: rotate(var(--stamp-rot, -12deg));
+    mix-blend-mode: multiply;
+    -webkit-mask: var(--mask-stamp);
+    mask: var(--mask-stamp);
+  }
+
+  .stamp-ink::before {
+    content: "";
+    position: absolute;
+    inset: var(--stamp-gap);
+    border: var(--stamp-border) solid currentColor;
+    pointer-events: none;
+  }
+
+  /* Small stamps (OK, DONE, URGENT at 14 to 24 px). */
+  .stamp-ink.stamp-ink-sm {
+    --stamp-line: 1.5px;
+    --stamp-gap: 2px;
+    --stamp-border: 2.5px;
+  }
+
+  /* ------------------------------------------------------------------ type helpers (spec 3.1, 3.3) */
+  /* Rupee sign: only Franklin and Shantell carry U+20B9, so every price wraps it. */
+  .cur {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-style: normal;
+    font-size: 0.62em;
+    vertical-align: 0.42em;
+    margin-right: 0.06em;
+    letter-spacing: 0;
+  }
+
+  .label-sc {
+    font-family: var(--font-fell-sc);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .label-form {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-walnut);
+  }
+
+  .label-ui {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 0.9375rem;
+    line-height: 1;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .label-micro {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .typed {
+    font-family: var(--font-typed);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+  }
+
+  .typed.typed-caps,
+  .typed-caps {
+    font-family: var(--font-typed);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: max(2rem, 1em);
+    line-height: 1;
+  }
+
+  /* ------------------------------------------------------------------ text link (spec 7.5) */
+  .ink-link {
+    color: inherit;
+    text-decoration: none;
+    padding-bottom: 4px;
+    background-image: var(--wavy-cocoa);
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    background-size: 16px 6px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: color var(--dur-micro) var(--ease-paper);
+  }
+
+  .on-dark .ink-link {
+    background-image: var(--wavy-snow);
+  }
+
+  @media (hover: hover) {
+    .ink-link:hover {
+      color: var(--color-red);
+      background-image: var(--wavy-red);
+    }
+
+    .on-dark .ink-link:hover {
+      color: var(--color-pencil);
+      background-image: var(--wavy-pencil);
+    }
+  }
+}
+
+/* Reduced motion (html.reduce-motion is written by the engine). */
+html.reduce-motion .ink-link {
+  transition: none;
+}

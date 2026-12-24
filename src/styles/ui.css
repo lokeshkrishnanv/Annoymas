@@ -1,0 +1,2133 @@
+/*
+ * ui.css: the North Pole Press UI kit. Owner: ui-kit (see scratchpad/v2-build/CONTRACT.md).
+ * Spec 4.3 to 4.6 (edges, ink, materials, shadows), 7.5 (buttons), 7.6 (popup X objects), 7.9 (forms),
+ * 7.12 (museum labels), 9.1 to 9.4 (motion).
+ *
+ * Every component rule sits in @layer components so Tailwind utilities still override it. Keyframes are unlayered.
+ * Class prefix is np-. Forced state classes (galleries, trolls): is-hover, is-active, is-focus.
+ * Reduced motion keys off html.reduce-motion (written by the engine), never the media query.
+ * Re-ink hooks (custom properties a host may set inline): --ticket-face, --ticket-ink, --stamp-ink,
+ * --key-face, --key-ink, --enamel-face, --enamel-ink, --proof-strike, --proof-pencil.
+ */
+
+@layer components {
+  /* ------------------------------------------------------------------ shared */
+
+  .np-sr {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Anything that overhangs a control (proof corrections, the SAFETY catch, a peeking elf). */
+  .np-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* The box a label lives in, so a ProofCorrection can sit exactly over the printed words. */
+  .np-labelbox {
+    position: relative;
+    display: inline-block;
+  }
+
+  :where(.np-ticket, .np-stamp, .np-key, .np-enamel, .np-plate, .np-sign, .np-tag, .np-x) {
+    appearance: none;
+    margin: 0;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(.np-ticket, .np-stamp, .np-key, .np-enamel, .np-plate, .np-sign, .np-tag, .np-link):is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+
+  :where(.np-ticket, .np-stamp, .np-key, .np-enamel, .np-plate, .np-sign, .np-tag, .np-link, .np-x).is-focus {
+    outline: 2px dashed var(--color-cocoa);
+    outline-offset: 4px;
+  }
+
+  .on-dark :where(.np-ticket, .np-stamp, .np-key, .np-enamel, .np-plate, .np-sign, .np-tag, .np-link, .np-x).is-focus {
+    outline-color: var(--color-snow);
+  }
+
+  /* ------------------------------------------------------------------ Ticket (spec 4.3, 7.5) */
+  /* Two masked layers (cocoa shadow, coloured plate), no filters. The label is not masked, so overlays overhang freely. */
+
+  .np-ticket {
+    --n: 9px;
+    --ticket-face: var(--color-red);
+    --ticket-ink: var(--color-snow);
+    --ticket-rule: rgba(251, 246, 234, 0.55);
+    --proof-strike: var(--color-cocoa);
+    --notch:
+      radial-gradient(circle at 0 0, transparent var(--n), #2b1b12 calc(var(--n) + 0.5px)) top left / 51% 51% no-repeat, /* allow-gradient */
+      radial-gradient(circle at 100% 0, transparent var(--n), #2b1b12 calc(var(--n) + 0.5px)) top right / 51% 51% no-repeat, /* allow-gradient */
+      radial-gradient(circle at 0 100%, transparent var(--n), #2b1b12 calc(var(--n) + 0.5px)) bottom left / 51% 51% no-repeat, /* allow-gradient */
+      radial-gradient(circle at 100% 100%, transparent var(--n), #2b1b12 calc(var(--n) + 0.5px)) bottom right / 51% 51% no-repeat; /* allow-gradient */
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    vertical-align: middle;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ticket-ink);
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.15;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .np-ticket::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    translate: 3px 3px;
+    background: var(--color-cocoa);
+    -webkit-mask: var(--notch);
+    mask: var(--notch);
+  }
+
+  .np-ticket__face {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    padding: 14px 28px 14px 20px;
+    transition: translate 90ms var(--ease-paper);
+  }
+
+  .np-ticket__face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ticket-face) var(--grain);
+    -webkit-mask: var(--notch);
+    mask: var(--notch);
+  }
+
+  .np-ticket__stub {
+    flex: none;
+    padding-right: 14px;
+    border-right: 2px dashed var(--ticket-rule);
+    font-family: var(--font-fell-sc);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .np-ticket__stub > span {
+    display: block;
+  }
+
+  .np-ticket__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  .np-ticket__overlay {
+    transition: translate 90ms var(--ease-paper);
+  }
+
+  .np-ticket[data-variant="gold"] {
+    --ticket-face: var(--color-gold);
+    --ticket-ink: var(--color-cocoa);
+    --ticket-rule: rgba(43, 27, 18, 0.45);
+  }
+
+  .np-ticket[data-variant="forest"] {
+    --ticket-face: var(--color-forest);
+    --proof-strike: var(--color-snow);
+  }
+
+  .np-ticket[data-variant="burgundy"] {
+    --ticket-face: var(--color-burgundy);
+    --proof-strike: var(--color-snow);
+  }
+
+  .np-ticket[data-size="lg"] {
+    --n: 11px;
+    font-size: 17px;
+  }
+
+  .np-ticket[data-size="lg"] .np-ticket__face {
+    gap: 16px;
+    min-height: 64px;
+    padding: 18px 34px 18px 24px;
+  }
+
+  .np-ticket[data-size="full"] {
+    --n: 11px;
+    display: grid;
+    width: 100%;
+    font-size: 17px;
+  }
+
+  .np-ticket[data-size="full"] .np-ticket__face {
+    min-height: 60px;
+    padding: 16px 30px 16px 22px;
+  }
+
+  .np-ticket[data-size="full"] .np-ticket__label {
+    text-align: center;
+  }
+
+  @media (hover: hover) {
+    .np-ticket:not(:disabled, [aria-disabled="true"]):hover :is(.np-ticket__face, .np-ticket__overlay) {
+      translate: -1px -1px;
+    }
+  }
+
+  .np-ticket.is-hover :is(.np-ticket__face, .np-ticket__overlay) {
+    translate: -1px -1px;
+  }
+
+  .np-ticket:not(:disabled, [aria-disabled="true"]):active :is(.np-ticket__face, .np-ticket__overlay),
+  .np-ticket.is-active :is(.np-ticket__face, .np-ticket__overlay) {
+    translate: 2px 2px;
+  }
+
+  .np-ticket:is(:disabled, [aria-disabled="true"]) {
+    --ticket-face: var(--color-aged);
+    --ticket-ink: var(--color-walnut);
+    --ticket-rule: rgba(90, 58, 40, 0.5);
+    --proof-strike: var(--color-cocoa);
+  }
+
+  /* ------------------------------------------------------------------ Stamp button (spec 4.4, 7.5) */
+
+  .np-stamp {
+    --stamp-ink: var(--color-red);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--stamp-ink);
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    text-wrap: balance;
+    rotate: -1deg;
+    transition: rotate 120ms var(--ease-paper), scale 80ms var(--ease-stamp);
+  }
+
+  .np-stamp::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2.5px solid currentColor;
+    pointer-events: none;
+    -webkit-mask: var(--mask-stamp);
+    mask: var(--mask-stamp);
+  }
+
+  .np-stamp__label {
+    display: inline-block;
+    -webkit-mask: var(--mask-paint);
+    mask: var(--mask-paint);
+  }
+
+  .np-stamp[data-tone="forest"] {
+    --stamp-ink: var(--color-forest);
+  }
+
+  .np-stamp[data-tone="cocoa"] {
+    --stamp-ink: var(--color-cocoa);
+  }
+
+  .np-stamp[data-variant="solid"] {
+    background: var(--stamp-ink);
+    color: var(--color-snow);
+  }
+
+  .np-stamp[data-variant="solid"]::before {
+    content: none;
+  }
+
+  .np-stamp[data-variant="solid"] .np-stamp__label {
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  /* The fading second impression a stamp leaves when it lifts. */
+  .np-stamp__ghost {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 2.5px solid var(--stamp-ink);
+    translate: 4px 4px;
+    opacity: 0;
+    pointer-events: none;
+    animation: np-stamp-ghost 620ms var(--ease-paper) both;
+  }
+
+  .np-stamp[data-variant="solid"] .np-stamp__ghost {
+    border: 0;
+    background: var(--stamp-ink);
+  }
+
+  @media (hover: hover) {
+    .np-stamp:not(:disabled, [aria-disabled="true"]):hover {
+      rotate: 0deg;
+    }
+  }
+
+  .np-stamp.is-hover {
+    rotate: 0deg;
+  }
+
+  .np-stamp:not(:disabled, [aria-disabled="true"]):active,
+  .np-stamp.is-active {
+    rotate: 0deg;
+    scale: 0.96;
+  }
+
+  .np-stamp:is(:disabled, [aria-disabled="true"]) {
+    --stamp-ink: var(--color-walnut);
+    background: var(--color-aged);
+  }
+
+  .np-stamp[data-variant="solid"]:is(:disabled, [aria-disabled="true"]) {
+    color: var(--color-walnut);
+    background: var(--color-aged);
+  }
+
+  /* ------------------------------------------------------------------ Typewriter key (spec 7.5) */
+
+  .np-key {
+    --key-face: var(--color-cocoa);
+    --key-ink: var(--color-snow);
+    --key-h: 38px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: var(--key-h);
+    height: var(--key-h);
+    margin-bottom: 3px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--key-face);
+    color: var(--key-ink);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 2px var(--color-cocoa), inset 0 0 0 4px var(--color-gold), 0 3px 0 var(--color-gold-lo);
+    transition: translate 60ms linear, box-shadow 60ms linear;
+  }
+
+  /* 44 by 44 hit area around the visual key. */
+  .np-key::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+  }
+
+  .np-key[data-size="md"] {
+    --key-h: 46px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+
+  .np-key[data-size="md"]::after {
+    inset: 0;
+  }
+
+  .np-key[data-tone="forest"] {
+    --key-face: var(--color-forest);
+  }
+
+  .np-key[data-tone="red"] {
+    --key-face: var(--color-red);
+  }
+
+  .np-key[data-tone="ivory"] {
+    --key-face: var(--color-snow);
+    --key-ink: var(--color-cocoa);
+  }
+
+  .np-key:not(:disabled, [aria-disabled="true"]):active,
+  .np-key.is-active {
+    translate: 0 2px;
+    box-shadow: inset 0 0 0 2px var(--color-cocoa), inset 0 0 0 4px var(--color-gold), 0 1px 0 var(--color-gold-lo);
+  }
+
+  .np-key:is(:disabled, [aria-disabled="true"]) {
+    --key-face: var(--color-aged);
+    --key-ink: var(--color-walnut);
+    box-shadow: inset 0 0 0 2px var(--color-walnut), inset 0 0 0 4px var(--color-aged), 0 3px 0 var(--color-walnut);
+  }
+
+  /* ------------------------------------------------------------------ Enamel push button (spec 4.5, 7.5) */
+
+  .np-enamel {
+    --enamel-size: 64px;
+    --enamel-face: var(--color-red);
+    --enamel-ink: var(--color-snow);
+    --enamel-ring: var(--color-snow);
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    padding: 6px;
+    border: 0;
+    background: none;
+    color: var(--color-cocoa);
+  }
+
+  .np-enamel__well {
+    position: relative;
+    flex: none;
+    width: var(--enamel-size);
+    height: var(--enamel-size);
+    border-radius: 9999px;
+    background: var(--color-cocoa);
+    box-shadow: 0 0 0 4px var(--color-gold), 0 0 0 5.5px var(--color-cocoa);
+  }
+
+  /* The cap sits 3 px proud of centre at rest; pressed, it sinks to centre (3 px). */
+  .np-enamel__face {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    top: 0;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    background: var(--enamel-face);
+    color: var(--enamel-ink);
+    box-shadow: inset 0 0 0 2px var(--enamel-ring);
+    transition: translate 60ms linear;
+  }
+
+  .np-enamel__face::after {
+    content: "";
+    position: absolute;
+    left: 15%;
+    top: 12%;
+    width: 40%;
+    height: 25%;
+    border-radius: 9999px;
+    background: var(--color-snow);
+    opacity: 0.3;
+    rotate: -28deg;
+    pointer-events: none;
+  }
+
+  .np-enamel__slip {
+    display: inline-block;
+    max-width: 168px;
+    padding: 3px;
+    border-radius: 3px;
+    background: var(--color-gold);
+    box-shadow: inset 1.5px 1.5px 0 var(--color-gold-hi), inset -1.5px -1.5px 0 var(--color-gold-lo), 0 0 0 1.5px var(--color-cocoa);
+  }
+
+  .np-enamel__paper {
+    display: block;
+    padding: 4px 9px 3px;
+    background: var(--color-aged) var(--grain);
+    color: var(--color-cocoa);
+    font-family: var(--font-typed);
+    font-size: 13px;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  .np-enamel[data-colour="forest"] {
+    --enamel-face: var(--color-forest);
+  }
+
+  .np-enamel[data-colour="snow"] {
+    --enamel-face: var(--color-snow);
+    --enamel-ink: var(--color-cocoa);
+    --enamel-ring: var(--color-aged);
+  }
+
+  .np-enamel[data-colour="burgundy"] {
+    --enamel-face: var(--color-burgundy);
+  }
+
+  .np-enamel[data-colour="ice"] {
+    --enamel-face: var(--color-ice);
+    --enamel-ink: var(--color-cocoa);
+  }
+
+  .np-enamel:not(:disabled, [aria-disabled="true"]):active .np-enamel__face,
+  .np-enamel.is-active .np-enamel__face {
+    translate: 0 3px;
+  }
+
+  .np-enamel:is(:disabled, [aria-disabled="true"]) {
+    --enamel-face: var(--color-aged);
+    --enamel-ink: var(--color-walnut);
+    --enamel-ring: var(--color-aged);
+  }
+
+  .np-enamel:is(:disabled, [aria-disabled="true"]) .np-enamel__face::after {
+    content: none;
+  }
+
+  .np-enamel:is(:disabled, [aria-disabled="true"]) .np-enamel__paper {
+    color: var(--color-walnut);
+  }
+
+  /* ------------------------------------------------------------------ Brass plate (spec 4.5, 7.5) */
+
+  .np-plate {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 10px 24px 9px;
+    border: 0;
+    border-radius: 3px;
+    background: var(--color-gold);
+    box-shadow: inset 2px 2px 0 var(--color-gold-hi), inset -2px -2px 0 var(--color-gold-lo), 0 0 0 1.5px var(--color-cocoa);
+    color: var(--color-umber);
+    text-shadow: 0 1px 0 var(--color-gold-hi);
+    font-family: var(--font-fell-sc);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .np-plate__screw {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 9999px;
+    background: var(--color-gold);
+    box-shadow: inset 1px 1px 0 var(--color-gold-hi), 0 0 0 1px var(--color-gold-lo);
+  }
+
+  .np-plate__screw::after {
+    content: "";
+    position: absolute;
+    left: 0.5px;
+    right: 0.5px;
+    top: 2.5px;
+    height: 1px;
+    background: var(--color-cocoa);
+    rotate: var(--screw-a, 30deg);
+  }
+
+  .np-plate__screw[data-end="start"] {
+    left: 8px;
+  }
+
+  .np-plate__screw[data-end="end"] {
+    right: 8px;
+  }
+
+  /* Brass snaps: the bevel inverts with no tween. */
+  .np-plate:not(:disabled, [aria-disabled="true"]):active,
+  .np-plate.is-active {
+    translate: 0 1px;
+    box-shadow: inset 2px 2px 0 var(--color-gold-lo), inset -2px -2px 0 var(--color-gold-hi), 0 0 0 1.5px var(--color-cocoa);
+  }
+
+  .np-plate:is(:disabled, [aria-disabled="true"]) {
+    background: var(--color-aged);
+    color: var(--color-walnut);
+    text-shadow: none;
+    box-shadow: inset 2px 2px 0 var(--color-snow), inset -2px -2px 0 rgba(90, 58, 40, 0.35), 0 0 0 1.5px var(--color-walnut);
+  }
+
+  .np-plate:is(:disabled, [aria-disabled="true"]) .np-plate__screw {
+    background: var(--color-aged);
+    box-shadow: 0 0 0 1px var(--color-walnut);
+  }
+
+  /* ------------------------------------------------------------------ Wooden sign (spec 4.5, 7.5): never animated */
+
+  .np-sign {
+    --tip: 16px;
+    --tip-in: 14.5px;
+    --wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='112'%3E%3Cg fill='none' stroke='%233B2618' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0 9 C60 5 120 15 180 9 S270 3 300 9'/%3E%3Cpath d='M0 27 C50 23 110 33 170 25 S260 21 300 27'/%3E%3Cpath d='M0 41 C70 36 120 46 200 39 S270 37 300 41'/%3E%3Cpath d='M0 76 C40 72 110 82 160 74 S250 70 300 76'/%3E%3Cellipse cx='232' cy='18' rx='9' ry='3.2'/%3E%3Cellipse cx='232' cy='18' rx='4' ry='1.4'/%3E%3C/g%3E%3C/svg%3E");
+    --clip: none;
+    --clip-in: none;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 22px 8px;
+    border: 0;
+    background: none;
+    color: var(--color-snow);
+    font-family: var(--font-fell-sc);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  .np-sign__shadow,
+  .np-sign__edge,
+  .np-sign__frame,
+  .np-sign__board {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .np-sign__shadow {
+    inset: 0;
+    translate: 3px 3px;
+    background: var(--color-cocoa);
+    clip-path: var(--clip);
+  }
+
+  .np-sign__edge {
+    inset: 0;
+    background: var(--color-cocoa);
+    clip-path: var(--clip);
+  }
+
+  .np-sign__frame {
+    inset: 2px;
+    background: var(--color-umber);
+    clip-path: var(--clip-in);
+  }
+
+  .np-sign__board {
+    inset: 4.5px;
+    background: var(--color-walnut) var(--wood) 0 0 / 300px 112px repeat;
+    clip-path: var(--clip-in2, var(--clip-in));
+  }
+
+  .np-sign__row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .np-sign__label {
+    -webkit-mask: var(--mask-paint);
+    mask: var(--mask-paint);
+  }
+
+  .np-sign__sub {
+    display: block;
+    margin-top: 5px;
+    color: var(--color-gold-hi);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  .np-sign[data-arrow="right"] {
+    --clip: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+    --clip-in: polygon(0 0, calc(100% - var(--tip-in)) 0, 100% 50%, calc(100% - var(--tip-in)) 100%, 0 100%);
+    --clip-in2: polygon(0 0, calc(100% - var(--tip-in) + 1.5px) 0, 100% 50%, calc(100% - var(--tip-in) + 1.5px) 100%, 0 100%);
+    padding-right: calc(16px + var(--tip));
+  }
+
+  .np-sign[data-arrow="left"] {
+    --clip: polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%, 0 50%);
+    --clip-in: polygon(var(--tip-in) 0, 100% 0, 100% 100%, var(--tip-in) 100%, 0 50%);
+    --clip-in2: polygon(calc(var(--tip-in) - 1.5px) 0, 100% 0, 100% 100%, calc(var(--tip-in) - 1.5px) 100%, 0 50%);
+    padding-left: calc(16px + var(--tip));
+  }
+
+  .np-sign[data-arrow="right"] .np-sign__frame {
+    inset: 2px 2.6px 2px 2px;
+  }
+
+  .np-sign[data-arrow="right"] .np-sign__board {
+    inset: 4.5px 5.6px 4.5px 4.5px;
+  }
+
+  .np-sign[data-arrow="left"] .np-sign__frame {
+    inset: 2px 2px 2px 2.6px;
+  }
+
+  .np-sign[data-arrow="left"] .np-sign__board {
+    inset: 4.5px 4.5px 4.5px 5.6px;
+  }
+
+  .np-sign[data-size="sm"] {
+    --tip: 11px;
+    --tip-in: 9.6px;
+    min-height: 30px;
+    padding: 6px 14px 5px;
+    font-size: 14px;
+  }
+
+  .np-sign[data-size="sm"][data-arrow="right"] {
+    padding-right: calc(10px + var(--tip));
+  }
+
+  .np-sign[data-size="sm"][data-arrow="left"] {
+    padding-left: calc(10px + var(--tip));
+  }
+
+  .np-sign[data-size="sm"] .np-sign__board {
+    inset: 3.5px;
+  }
+
+  .np-sign[data-size="sm"][data-arrow="right"] .np-sign__board {
+    inset: 3.5px 4.6px 3.5px 3.5px;
+  }
+
+  .np-sign[data-size="sm"][data-arrow="left"] .np-sign__board {
+    inset: 3.5px 3.5px 3.5px 4.6px;
+  }
+
+  .np-sign[data-size="sm"] .np-sign__frame {
+    inset: 1.5px;
+  }
+
+  /* 44 px tall hit area for the small folio sign. */
+  .np-sign[data-size="sm"]::after {
+    content: "";
+    position: absolute;
+    inset: -7px -2px;
+  }
+
+  .np-sign:is(:disabled, [aria-disabled="true"]) {
+    color: var(--color-walnut);
+  }
+
+  .np-sign:is(:disabled, [aria-disabled="true"]) .np-sign__board {
+    background: var(--color-aged) var(--grain);
+  }
+
+  .np-sign:is(:disabled, [aria-disabled="true"]) .np-sign__frame {
+    background: var(--color-walnut);
+  }
+
+  .np-sign:is(:disabled, [aria-disabled="true"]) .np-sign__sub {
+    color: var(--color-walnut);
+  }
+
+  /* ------------------------------------------------------------------ Kraft tag (spec 4.5, 7.5) */
+
+  .np-tag {
+    --tag-rot: -2deg;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-cocoa);
+    vertical-align: middle;
+  }
+
+  .np-tag__body {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 18px 9px 34px;
+    rotate: var(--tag-rot);
+    transform-origin: 16px 50%;
+  }
+
+  .np-tag__shadow,
+  .np-tag__card {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
+  }
+
+  .np-tag__shadow {
+    translate: 2px 3px;
+    background: rgba(43, 27, 18, 0.18);
+  }
+
+  .np-tag__card {
+    background: var(--color-kraft) var(--grain);
+  }
+
+  .np-tag__eyelet {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    pointer-events: none;
+  }
+
+  .np-tag__twine {
+    position: absolute;
+    left: -21px;
+    top: 50%;
+    width: 40px;
+    height: 26px;
+    margin-top: -13px;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .np-tag__text {
+    position: relative;
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: 0;
+    font-variation-settings: "BNCE" var(--hand-bnce);
+    text-align: left;
+  }
+
+  @media (hover: hover) {
+    .np-tag:not(:disabled, [aria-disabled="true"]):hover .np-tag__body {
+      animation: np-tag-swing 700ms var(--ease-paper) both;
+    }
+  }
+
+  .np-tag.is-hover .np-tag__body {
+    animation: np-tag-swing-demo 2.2s var(--ease-paper) infinite;
+  }
+
+  .np-tag:not(:disabled, [aria-disabled="true"]):active .np-tag__body,
+  .np-tag.is-active .np-tag__body {
+    translate: 1px 1px;
+  }
+
+  .np-tag:is(:disabled, [aria-disabled="true"]) .np-tag__card {
+    background: var(--color-aged) var(--grain);
+  }
+
+  .np-tag:is(:disabled, [aria-disabled="true"]) .np-tag__text {
+    color: var(--color-walnut);
+  }
+
+  /* ------------------------------------------------------------------ Text link (spec 7.5) */
+
+  .np-link {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%232B1B12' stroke-width='1.6'/%3E%3C/svg%3E");
+    --wave-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%23B23A30' stroke-width='1.6'/%3E%3C/svg%3E");
+    position: relative;
+    display: inline;
+    margin: 0;
+    padding: 0 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: var(--wave) repeat-x 0 100% / 16px 6px;
+    color: var(--color-cocoa);
+    font: inherit;
+    font-family: var(--font-sans);
+    text-decoration: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .np-link[data-tone="snow"] {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%23FBF6EA' stroke-width='1.6'/%3E%3C/svg%3E");
+    --wave-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%23E07A68' stroke-width='1.6'/%3E%3C/svg%3E");
+    color: var(--color-snow);
+  }
+
+  @media (hover: hover) {
+    .np-link:not([aria-disabled="true"], :disabled):hover {
+      color: var(--color-red);
+      background-image: var(--wave-hot);
+    }
+
+    .np-link[data-tone="snow"]:not([aria-disabled="true"], :disabled):hover {
+      color: var(--color-pencil);
+    }
+  }
+
+  .np-link.is-hover {
+    color: var(--color-red);
+    background-image: var(--wave-hot);
+  }
+
+  .np-link[data-tone="snow"].is-hover {
+    color: var(--color-pencil);
+  }
+
+  /* Standalone links get a 44 px tall hit area without changing the line box. */
+  .np-link[data-standalone="true"]::after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 50%;
+    height: 44px;
+    margin-top: -22px;
+  }
+
+  .np-link:is([aria-disabled="true"], :disabled) {
+    color: var(--color-walnut);
+    opacity: 0.75;
+  }
+
+  /* ------------------------------------------------------------------ Proof correction (spec 3.5, 7.4, 10.9 B02) */
+
+  .np-proof {
+    --proof-pencil: var(--color-red);
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .np-proof[data-tone="dark"] {
+    --proof-pencil: var(--color-pencil);
+  }
+
+  /* Contrast fix (critic 17): on aged, buff, kraft and blush paper the correction is burgundy. */
+  .np-proof[data-tone="burgundy"] {
+    --proof-pencil: var(--color-burgundy);
+  }
+
+  .np-proof__strike {
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    top: 52%;
+    height: 2.5px;
+    margin-top: -1.25px;
+    border-radius: 2px;
+    background: var(--proof-strike, var(--color-cocoa));
+    rotate: -4deg;
+    transform-origin: 0 50%;
+  }
+
+  .np-proof[data-tone="dark"] .np-proof__strike {
+    background: var(--proof-strike, var(--color-snow));
+  }
+
+  .np-proof__caret {
+    position: absolute;
+    left: var(--proof-x, 22%);
+    bottom: calc(100% - 5px);
+    width: 14px;
+    height: 10px;
+    margin-left: -7px;
+    overflow: visible;
+    color: var(--proof-pencil);
+  }
+
+  .np-proof__to {
+    position: absolute;
+    left: var(--proof-x, 22%);
+    bottom: calc(100% + 1px);
+    padding: 3px 5px 4px;
+    color: var(--proof-pencil);
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: var(--proof-size, 16px);
+    font-variation-settings: "BNCE" var(--hand-bnce);
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    rotate: -4deg;
+    translate: -18% 0;
+    transform-origin: 0 100%;
+  }
+
+  .np-proof[data-align="centre"] {
+    --proof-x: 50%;
+  }
+
+  .np-proof[data-align="centre"] .np-proof__to {
+    translate: -50% 0;
+  }
+
+  .np-proof[data-phase="in"] .np-proof__strike {
+    animation: np-proof-strike 170ms var(--ease-paper) both;
+  }
+
+  .np-proof[data-phase="in"] .np-proof__caret {
+    animation: np-pop 120ms steps(2, end) 170ms both;
+  }
+
+  .np-proof[data-phase="in"] .np-proof__to {
+    animation: np-hand-wipe 500ms steps(8, end) 230ms both;
+  }
+
+  .np-proof[data-phase="out"] {
+    animation: np-proof-erase 300ms steps(6, end) both;
+  }
+
+  /* Standalone corrections ("+10" struck, "+10 (barely)" above). */
+  .np-proof-host {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* ------------------------------------------------------------------ Paper (spec 4.2, 4.3, 4.6) */
+  /* The as-element is the content box; the stock and its hard shadow are clipped layers behind it,
+     so torn and deckled sheets keep a shadow and pins or stamps may overhang. */
+
+  .np-paper {
+    position: relative;
+    isolation: isolate;
+    color: var(--color-cocoa);
+  }
+
+  .np-paper__shadow,
+  .np-paper__sheet {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .np-paper__shadow {
+    translate: 2px 3px;
+    background: rgba(43, 27, 18, 0.18);
+  }
+
+  .np-paper[data-shadow="lift"] > .np-paper__shadow {
+    translate: 4px 6px;
+    background: rgba(43, 27, 18, 0.22);
+  }
+
+  .np-paper[data-stock="ivory"] > .np-paper__sheet {
+    background: var(--color-ivory) var(--grain);
+  }
+
+  .np-paper[data-stock="snow"] > .np-paper__sheet {
+    background: var(--color-snow) var(--grain);
+  }
+
+  .np-paper[data-stock="aged"] > .np-paper__sheet {
+    background: var(--color-aged) var(--grain);
+  }
+
+  .np-paper[data-stock="buff"] > .np-paper__sheet {
+    background: var(--color-buff) var(--grain);
+  }
+
+  .np-paper[data-stock="blush"] > .np-paper__sheet {
+    background: var(--color-blush) var(--grain);
+  }
+
+  .np-paper[data-stock="kraft"] > .np-paper__sheet {
+    background: var(--color-kraft) var(--grain);
+  }
+
+  .np-paper[data-stock="ruled"] > .np-paper__sheet {
+    background-color: var(--color-snow);
+    background-image: var(--grain), repeating-linear-gradient(180deg, transparent 0 31px, rgba(168, 200, 214, 0.9) 31px 32px); /* allow-gradient */
+    background-position: 0 0, 0 var(--rule-offset, 0px);
+  }
+
+  .np-paper[data-stock="ruled"] > .np-paper__sheet::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--margin-rule, 46px);
+    width: 2px;
+    background: rgba(178, 58, 48, 0.55);
+  }
+
+  /* ------------------------------------------------------------------ Close X objects (spec 7.6) */
+
+  .np-x {
+    --x-pencil: var(--color-red);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-cocoa);
+    line-height: 1;
+    vertical-align: middle;
+  }
+
+  .np-x[data-tone="snow"] {
+    --x-pencil: var(--color-pencil);
+    color: var(--color-snow);
+  }
+
+  @media (pointer: coarse) {
+    .np-x {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+
+  .np-x[data-variant="tassel"],
+  .np-x[data-variant="perforated-tab"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .np-x__svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .np-x__bevel {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 22px;
+    background: var(--color-aged);
+    border: 1.5px solid var(--color-cocoa);
+    box-shadow: inset 1.5px 1.5px 0 var(--color-snow), inset -1.5px -1.5px 0 var(--color-walnut);
+    color: var(--color-cocoa);
+  }
+
+  .np-x:active .np-x__bevel,
+  .np-x.is-active .np-x__bevel {
+    box-shadow: inset 1.5px 1.5px 0 var(--color-walnut), inset -1.5px -1.5px 0 var(--color-snow);
+  }
+
+  .np-x__key {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 2px;
+    border-radius: 9999px;
+    background: var(--color-cocoa);
+    color: var(--color-snow);
+    box-shadow: inset 0 0 0 1.5px var(--color-cocoa), inset 0 0 0 3px var(--color-gold), 0 2px 0 var(--color-gold-lo);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1;
+    transition: translate 60ms linear, box-shadow 60ms linear;
+  }
+
+  .np-x:active .np-x__key,
+  .np-x.is-active .np-x__key {
+    translate: 0 2px;
+    box-shadow: inset 0 0 0 1.5px var(--color-cocoa), inset 0 0 0 3px var(--color-gold), 0 0 0 var(--color-gold-lo);
+  }
+
+  .np-x__brass {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 3px;
+    background: var(--color-gold);
+    box-shadow: inset 2px 2px 0 var(--color-gold-hi), inset -2px -2px 0 var(--color-gold-lo), 0 0 0 1.5px var(--color-cocoa);
+    color: var(--color-umber);
+  }
+
+  .np-x:active .np-x__brass,
+  .np-x.is-active .np-x__brass {
+    box-shadow: inset 2px 2px 0 var(--color-gold-lo), inset -2px -2px 0 var(--color-gold-hi), 0 0 0 1.5px var(--color-cocoa);
+  }
+
+  .np-x[data-variant="typed-withdraw"] {
+    padding: 0 6px;
+    font-family: var(--font-typed);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .np-x[data-variant="printed-tiny"] {
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+
+  .np-x__tiny {
+    font-family: var(--font-fell);
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  .np-x__tiny i {
+    font-style: italic;
+    margin-left: 2px;
+  }
+
+  .np-x[data-variant="scissors"] {
+    grid-auto-flow: column;
+    gap: 4px;
+    padding: 0 6px;
+  }
+
+  .np-x__snip {
+    font-family: var(--font-typed);
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  /* ------------------------------------------------------------------ Sheet (requested dialogs, Control Cabinet, Contents) */
+
+  .np-sheet-root {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .np-sheet-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 18, 12, 0.55);
+    pointer-events: auto;
+  }
+
+  .np-sheet {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    max-height: 100dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+    outline: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .np-sheet[data-side="right"] {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(420px, 100vw);
+  }
+
+  .np-sheet[data-side="bottom"] {
+    left: 0;
+    right: 0;
+    bottom: var(--sheet-bottom, 0px);
+    max-height: calc(100dvh - var(--sheet-bottom, 0px) - 56px);
+  }
+
+  .np-sheet[data-side="full"] {
+    inset: 0;
+    height: 100dvh;
+  }
+
+  /* ------------------------------------------------------------------ Forms (spec 7.9) */
+
+  .np-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    color: var(--color-cocoa);
+  }
+
+  .np-field__label {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--color-cocoa);
+    font-family: var(--font-fell-sc);
+    font-size: 15px;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+  }
+
+  .np-field[data-label-style="official"] .np-field__label {
+    color: var(--color-walnut);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .np-field[data-label-style="plain"] .np-field__label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .np-field__num {
+    color: var(--color-cocoa);
+    font-family: var(--font-typed);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .np-field__control {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .np-field__input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 8px 2px 4px;
+    border: 0;
+    border-bottom: 1.5px solid var(--color-cocoa);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-cocoa);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.3;
+    outline: none;
+    appearance: none;
+    transition: border-color 80ms linear, box-shadow 80ms linear;
+  }
+
+  .np-field__input::-webkit-inner-spin-button,
+  .np-field__input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+
+  .np-field__input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  .np-field__input::placeholder {
+    color: rgba(90, 58, 40, 0.7);
+    opacity: 1;
+  }
+
+  .np-field__input[data-font="typed"] {
+    font-family: var(--font-typed);
+    font-size: 17px;
+    letter-spacing: 0.02em;
+  }
+
+  .np-field__input[data-font="hand"] {
+    font-family: var(--font-hand);
+    font-weight: 500;
+    font-size: 20px;
+  }
+
+  textarea.np-field__input {
+    height: auto;
+    min-height: calc(32px * var(--rows, 4));
+    padding: 0 4px;
+    line-height: 32px;
+    resize: vertical;
+    background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(168, 200, 214, 0.9) 31px 32px); /* allow-gradient */
+    background-attachment: local;
+    background-position: 0 var(--rule-shift, -3px);
+  }
+
+  .np-field__input:focus,
+  .np-field.is-focus .np-field__input {
+    border-bottom-color: var(--color-red);
+    box-shadow: 0 1px 0 var(--color-red);
+  }
+
+  .np-field__input:disabled {
+    color: var(--color-walnut);
+    border-bottom-style: dashed;
+    cursor: not-allowed;
+  }
+
+  .np-field[data-invalid="true"] .np-field__input {
+    border-bottom-color: var(--color-red);
+  }
+
+  /* The red-pencil proofreader caret that marks the line being written on. */
+  .np-field__caret {
+    position: absolute;
+    left: -2px;
+    bottom: -6px;
+    width: 12px;
+    height: 10px;
+    color: var(--color-red);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .np-field__control:focus-within .np-field__caret,
+  .np-field.is-focus .np-field__caret {
+    opacity: 1;
+    animation: np-pop 120ms steps(2, end) both;
+  }
+
+  .np-field__ok {
+    position: absolute;
+    right: 2px;
+    bottom: 7px;
+  }
+
+  .np-field__hint {
+    margin: 4px 0 0;
+    color: var(--color-walnut);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .np-field__error {
+    margin: 0;
+    color: var(--color-red);
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.25;
+    font-variation-settings: "BNCE" var(--hand-bnce);
+  }
+
+  .np-field__error:not(:empty) {
+    margin-top: 5px;
+    rotate: -1deg;
+    transform-origin: 0 50%;
+  }
+
+  .on-dark .np-field__error {
+    color: var(--color-pencil);
+  }
+
+  /* Select: native control, appearance none, a down-pointing manicule. */
+  .np-select__control {
+    padding-right: 34px;
+    cursor: pointer;
+  }
+
+  .np-select__hand {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    margin-top: -12px;
+    pointer-events: none;
+  }
+
+  /* Ink checkbox and ink radio. */
+  .np-check {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--color-cocoa);
+    font-family: var(--font-typed);
+    font-size: 16px;
+    line-height: 1.25;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .np-check[data-font="sans"] {
+    font-family: var(--font-sans);
+  }
+
+  .np-check[data-font="hand"] {
+    font-family: var(--font-hand);
+    font-weight: 500;
+    font-size: 18px;
+  }
+
+  .np-check__input {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .np-check__box {
+    position: relative;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--color-cocoa);
+    background: transparent;
+  }
+
+  .np-check[data-kind="radio"] .np-check__box {
+    border-radius: 9999px;
+  }
+
+  .np-check__mark {
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    width: 28px;
+    height: 28px;
+    overflow: visible;
+    color: var(--color-red);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .np-check__input:checked + .np-check__box .np-check__mark {
+    opacity: 1;
+    animation: np-stamp-pop 120ms var(--ease-stamp) both;
+  }
+
+  .np-check[data-kind="radio"] .np-check__mark path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .np-check[data-kind="radio"] .np-check__input:checked + .np-check__box .np-check__mark {
+    animation: none;
+  }
+
+  .np-check[data-kind="radio"] .np-check__input:checked + .np-check__box .np-check__mark path {
+    animation: np-scribble 260ms steps(6, end) both;
+  }
+
+  .np-check__input:focus-visible + .np-check__box,
+  .np-check.is-focus .np-check__box {
+    outline: 2px dashed var(--color-cocoa);
+    outline-offset: 3px;
+  }
+
+  .on-dark .np-check__input:focus-visible + .np-check__box,
+  .on-dark .np-check.is-focus .np-check__box {
+    outline-color: var(--color-snow);
+  }
+
+  .np-check:has(.np-check__input:disabled) {
+    color: var(--color-walnut);
+    cursor: not-allowed;
+  }
+
+  .np-check__input:disabled + .np-check__box {
+    border-color: var(--color-walnut);
+    border-style: dashed;
+    background: var(--color-aged);
+  }
+
+  /* Ink bottle counter. */
+  .np-ink {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-walnut);
+    font-family: var(--font-typed);
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .np-ink__bottle {
+    flex: none;
+    overflow: visible;
+  }
+
+  .np-ink__level {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 320ms var(--ease-paper);
+  }
+
+  .np-ink[data-over="true"] {
+    color: var(--color-red);
+  }
+
+  /* Small spruce OK stamp. */
+  .np-ok {
+    display: inline-grid;
+    place-items: center;
+    padding: 3px 6px 1px;
+    border: 2.5px solid var(--color-spruce);
+    outline: 1px solid var(--color-spruce);
+    outline-offset: 2px;
+    color: var(--color-spruce);
+    font-family: var(--font-wood);
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    rotate: -6deg;
+    mix-blend-mode: multiply;
+    -webkit-mask: var(--mask-stamp);
+    mask: var(--mask-stamp);
+    pointer-events: none;
+  }
+
+  .np-ok[data-stamp="true"] {
+    animation: np-stamp-slam 140ms var(--ease-stamp) both;
+  }
+
+  /* ------------------------------------------------------------------ Manicule */
+
+  .np-manicule {
+    display: inline-block;
+    flex: none;
+    overflow: visible;
+    vertical-align: middle;
+  }
+
+  /* ------------------------------------------------------------------ Text effects (spec 9.3) */
+
+  .np-typewriter__rest {
+    visibility: hidden;
+  }
+
+  .np-typewriter__caret {
+    position: relative;
+    display: inline-block;
+    width: 0;
+  }
+
+  .np-typewriter__caret::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    bottom: -0.12em;
+    width: 0.5em;
+    height: 0.12em;
+    background: currentColor;
+    animation: np-blink 900ms steps(1, end) infinite;
+  }
+
+  .np-hand-reveal {
+    display: inline-block;
+  }
+
+  :is(div, p).np-hand-reveal {
+    display: block;
+  }
+
+  .np-hand-reveal[data-play="false"] {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .np-hand-reveal[data-play="true"] {
+    animation: np-hand-wipe var(--hr-dur, 500ms) steps(var(--hr-steps, 8), end) var(--hr-delay, 0ms) both;
+  }
+
+  /* Split-flap cards: cocoa cards, snow Franklin 700 tabular figures, centre hinge. */
+  .np-flap {
+    --flap: 44px;
+    display: inline-flex;
+    gap: calc(var(--flap) * 0.08);
+    vertical-align: middle;
+  }
+
+  .np-flap__card {
+    position: relative;
+    display: inline-block;
+    width: calc(var(--flap) * 0.72);
+    height: var(--flap);
+    perspective: calc(var(--flap) * 5);
+    color: var(--color-snow);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: calc(var(--flap) * 0.64);
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
+  }
+
+  .np-flap__half,
+  .np-flap__leaf {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    overflow: hidden;
+    background: var(--color-cocoa);
+  }
+
+  .np-flap__half--top,
+  .np-flap__leaf--top {
+    top: 0;
+    border-radius: 3px 3px 0 0;
+    transform-origin: 50% 100%;
+  }
+
+  .np-flap__half--bottom,
+  .np-flap__leaf--bottom {
+    bottom: 0;
+    border-radius: 0 0 3px 3px;
+    transform-origin: 50% 0;
+  }
+
+  .np-flap__glyph {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 200%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .np-flap__half--top .np-flap__glyph,
+  .np-flap__leaf--top .np-flap__glyph {
+    top: 0;
+  }
+
+  .np-flap__half--bottom .np-flap__glyph,
+  .np-flap__leaf--bottom .np-flap__glyph {
+    bottom: 0;
+  }
+
+  .np-flap__leaf {
+    z-index: 2;
+    backface-visibility: hidden;
+  }
+
+  .np-flap__leaf--top {
+    animation: np-flap-top 120ms ease-in both;
+  }
+
+  .np-flap__leaf--bottom {
+    animation: np-flap-bottom 120ms ease-out 120ms both;
+  }
+
+  /* The split between the two leaves, with the axle pins at either end. */
+  .np-flap__hinge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    z-index: 3;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: var(--flap-gap, rgba(244, 234, 213, 0.3));
+  }
+
+  .np-flap__hinge::before,
+  .np-flap__hinge::after {
+    content: "";
+    position: absolute;
+    top: -1.25px;
+    width: 2px;
+    height: 4px;
+    background: var(--color-gold-lo);
+  }
+
+  .np-flap__hinge::before {
+    left: 1px;
+  }
+
+  .np-flap__hinge::after {
+    right: 1px;
+  }
+
+  /* A whole line flipping in (the dock level name). Inherits its typography. */
+  .np-flap-line {
+    display: inline-block;
+    perspective: 400px;
+  }
+
+  .np-flap-line__text {
+    display: inline-block;
+    transform-origin: 50% 0;
+  }
+
+  .np-flap-line__text[data-flip="true"] {
+    animation: np-flap-line 240ms var(--ease-drop) both;
+  }
+
+  /* Odometer: snow wheels, cocoa Franklin 700 tabular digits, rolling strips. */
+  .np-odo {
+    --odo-h: 24px;
+    display: inline-flex;
+    gap: 2px;
+    vertical-align: middle;
+  }
+
+  .np-odo[data-frame="brass"] {
+    padding: 4px;
+    border-radius: 3px;
+    background: var(--color-gold);
+    box-shadow: inset 1.5px 1.5px 0 var(--color-gold-hi), inset -1.5px -1.5px 0 var(--color-gold-lo), 0 0 0 1.5px var(--color-cocoa);
+  }
+
+  .np-odo__wheel {
+    position: relative;
+    display: inline-block;
+    width: calc(var(--odo-h) * 0.75);
+    height: var(--odo-h);
+    overflow: hidden;
+    border: 1.5px solid var(--color-cocoa);
+    background: var(--color-snow);
+    color: var(--color-cocoa);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: calc(var(--odo-h) * 0.66);
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
+  }
+
+  /* Flat curvature bands, no blur. */
+  .np-odo__wheel::before,
+  .np-odo__wheel::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: 20%;
+    background: rgba(43, 27, 18, 0.12);
+    pointer-events: none;
+  }
+
+  .np-odo__wheel::before {
+    top: 0;
+  }
+
+  .np-odo__wheel::after {
+    bottom: 0;
+  }
+
+  .np-odo__strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    translate: 0 calc((var(--odo-h) - 3px) * var(--pos, 10) * -1);
+  }
+
+  .np-odo__strip[data-roll="true"] {
+    transition: translate 560ms cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+
+  .np-odo__digit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--odo-h) - 3px);
+  }
+
+  /* ------------------------------------------------------------------ Museum label (spec 7.12) */
+
+  .np-museum {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 200px;
+    padding: 11px 12px 10px 22px;
+    border: 1px solid var(--color-cocoa);
+    background: var(--color-aged) var(--grain);
+    box-shadow: var(--shadow-paper);
+    color: var(--color-cocoa);
+    font-family: var(--font-typed);
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    rotate: -1deg;
+    pointer-events: none;
+    animation: np-museum-in 160ms var(--ease-paper) both;
+  }
+
+  .np-museum__pin {
+    position: absolute;
+    left: 4px;
+    top: -7px;
+    width: 18px;
+    height: 18px;
+    overflow: visible;
+  }
+
+  /* ------------------------------------------------------------------ Reduced motion (spec 9.4) */
+
+  .reduce-motion :is(.np-tag__body, .np-proof, .np-proof *, .np-hand-reveal, .np-ok, .np-check__mark, .np-check__mark path, .np-flap__leaf, .np-flap-line__text, .np-typewriter__caret::after, .np-field__caret, .np-museum) {
+    animation: none !important;
+  }
+
+  .reduce-motion .np-hand-reveal[data-play="true"] {
+    clip-path: none;
+  }
+
+  .reduce-motion .np-check[data-kind="radio"] .np-check__input:checked + .np-check__box .np-check__mark path {
+    stroke-dashoffset: 0;
+  }
+
+  .reduce-motion .np-stamp__ghost {
+    animation-duration: 150ms;
+  }
+
+  .reduce-motion .np-ink__level {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ keyframes */
+
+@keyframes np-stamp-ghost {
+  0% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes np-tag-swing {
+  0% {
+    rotate: var(--tag-rot);
+  }
+  25% {
+    rotate: calc(var(--tag-rot) + 2deg);
+  }
+  50% {
+    rotate: calc(var(--tag-rot) - 2deg);
+  }
+  75% {
+    rotate: calc(var(--tag-rot) + 1deg);
+  }
+  100% {
+    rotate: var(--tag-rot);
+  }
+}
+
+/* Gallery-only loop of the hover swing so the forced state is visible. */
+@keyframes np-tag-swing-demo {
+  0%,
+  100% {
+    rotate: var(--tag-rot);
+  }
+  8% {
+    rotate: calc(var(--tag-rot) + 2deg);
+  }
+  16% {
+    rotate: calc(var(--tag-rot) - 2deg);
+  }
+  24% {
+    rotate: calc(var(--tag-rot) + 1deg);
+  }
+  32% {
+    rotate: var(--tag-rot);
+  }
+}
+
+@keyframes np-proof-strike {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes np-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes np-hand-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes np-proof-erase {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  25% {
+    translate: 2px 0;
+  }
+  50% {
+    opacity: 0.7;
+    translate: -2px 0;
+  }
+  75% {
+    opacity: 0.35;
+    translate: 2px 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+
+@keyframes np-stamp-pop {
+  0% {
+    scale: 1.45;
+    opacity: 0;
+  }
+  60% {
+    scale: 0.94 1.04;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes np-stamp-slam {
+  0% {
+    scale: 1.6;
+    opacity: 0;
+  }
+  70% {
+    scale: 1 0.94;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes np-scribble {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes np-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes np-flap-top {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes np-flap-bottom {
+  from {
+    transform: rotateX(90deg);
+  }
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes np-flap-line {
+  from {
+    transform: rotateX(90deg);
+  }
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes np-museum-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ------------------------------------------------------------------ troll visuals (TrollButton, spec 7.5) */
+@layer components {
+  .np-troll-bare-proof { position: absolute; inset: 0; pointer-events: none; }
+  .np-cutline { z-index: var(--z-trolls); border: 2px dashed var(--color-cocoa); display: flex; align-items: center; justify-content: center; color: var(--color-cocoa); animation: np-cut-in 120ms steps(2, end) both; }
+  .np-backin, .np-chip-anchor, .np-laugh-anchor, .np-safety-anchor, .np-pretend-anchor, .np-decoy-anchor, .np-swapstrokes { z-index: var(--z-trolls); }
+  .np-backin__card { position: absolute; left: 50%; top: -4px; transform: translateX(-50%) rotate(-2deg); transform-origin: 50% 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 6px; background: var(--color-kraft) var(--grain); border: 2px solid var(--color-cocoa); box-shadow: var(--shadow-press); font: 700 14px/1.2 var(--font-hand); color: var(--color-cocoa); white-space: nowrap; animation: np-hang 360ms steps(6, end) both; }
+  .np-backin__card::before { content: ""; position: absolute; left: 50%; top: -12px; width: 2px; height: 12px; background: var(--color-cocoa); }
+  .np-backin__peek { position: absolute; right: -6px; bottom: 100%; display: flex; align-items: flex-end; gap: 6px; }
+  .np-backin__say { font: 700 14px/1.2 var(--font-hand); color: var(--color-cocoa); background: var(--color-snow); border: 2px solid var(--color-cocoa); padding: 3px 8px; white-space: nowrap; }
+  .np-chip { position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; animation: np-chip-in 380ms steps(6, end) both; }
+  .np-chip__tag { padding: 6px 14px; background: var(--color-kraft) var(--grain); border: 2px solid var(--color-cocoa); box-shadow: var(--shadow-press); font: 700 16px/1.2 var(--font-hand); color: var(--color-cocoa); white-space: nowrap; transform: rotate(-2deg); }
+  .np-chip__twine { order: 2; width: 2px; height: 10px; background: var(--color-walnut); }
+  .np-laugh { position: absolute; right: -4px; top: -42px; display: flex; align-items: flex-end; gap: 4px; animation: np-peek-in 260ms steps(5, end) both; }
+  .np-laugh__ha { font: 400 14px/1 var(--font-wood); color: var(--color-red); transform: rotate(-6deg); }
+  .np-safety { position: absolute; right: 0; top: 0; width: 50%; height: 100%; display: block; transform-origin: 100% 50%; animation: np-safety-open 300ms steps(6, end) both; perspective: 400px; }
+  .np-safety.is-reduced { animation: none; opacity: .0; }
+  .np-safety__plate { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: var(--color-gold); color: var(--color-cocoa); border: 2px solid var(--color-cocoa); font: 400 14px/1 var(--font-wood); letter-spacing: .08em; }
+  .np-pretend { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .np-pretend__stamp { padding: 2px 14px; border: 4px solid var(--color-red); color: var(--color-red); background: transparent; font: 400 26px/1.1 var(--font-wood); letter-spacing: .04em; transform: rotate(-9deg); animation: np-stamp-land 220ms steps(4, end) both; }
+  .np-pretend[data-stage="struck"] .np-pretend__stamp { text-decoration: line-through 3px var(--color-red); }
+  .np-pretend__struck { position: absolute; left: 50%; top: calc(100% - 6px); transform: translateX(-50%) rotate(-3deg); white-space: nowrap; font: 700 16px/1.2 var(--font-hand); color: var(--color-red); }
+  .np-decoy { position: absolute; inset: 0; animation: np-hang 320ms steps(5, end) both; }
+  .np-decoy__paper { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--color-snow) var(--grain); border: 2px solid var(--color-cocoa); box-shadow: var(--shadow-paper); color: var(--color-cocoa); font: 800 15px/1.1 var(--font-sans); letter-spacing: .07em; text-transform: uppercase; transform: rotate(1deg); }
+  .np-decoy__chip { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; background: var(--color-kraft); border: 2px solid var(--color-cocoa); padding: 4px 10px; font: 700 14px/1.2 var(--font-hand); color: var(--color-cocoa); }
+  .np-swapstrokes__s { position: absolute; left: -10px; width: 14px; height: 2px; background: var(--color-cocoa); animation: np-cut-in 420ms steps(4, end) both; }
+  .np-swapstrokes__s:nth-child(1) { top: 28%; } .np-swapstrokes__s:nth-child(2) { top: 50%; } .np-swapstrokes__s:nth-child(3) { top: 72%; }
+  [data-flinch] { transition: none; }
+}
+@keyframes np-cut-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes np-hang { from { transform: translateY(-14px) rotate(-8deg); opacity: 0; } to { opacity: 1; } }
+@keyframes np-chip-in { from { transform: translateX(-50%) translateY(12px) scale(.6); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+@keyframes np-peek-in { from { transform: translateX(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes np-safety-open { from { transform: rotateY(0); } to { transform: rotateY(-100deg); } }
+@keyframes np-stamp-land { from { transform: scale(1.8) rotate(-9deg); opacity: 0; } to { transform: scale(1) rotate(-9deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .np-backin__card, .np-chip, .np-laugh, .np-pretend__stamp, .np-decoy { animation: np-cut-in 150ms linear both; }
+}
+html.reduce-motion .np-backin__card, html.reduce-motion .np-chip, html.reduce-motion .np-laugh, html.reduce-motion .np-pretend__stamp, html.reduce-motion .np-decoy { animation: np-cut-in 150ms linear both; }

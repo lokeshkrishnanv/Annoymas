@@ -1,0 +1,219 @@
+/* characters.css: v2 styles. Owner is listed in scratchpad/v2-build/CONTRACT.md. Keep component rules inside @layer components; keyframes may stay unlayered. */
+
+/*
+ * The cast (src/art/characters). Characters animate on twos with steps(), faces swap instantly (spec 9.1).
+ * Every loop runs only while the drawing has data-motion="on": the component sets it when motion is not
+ * reduced, the tab is visible and the drawing is near the viewport (spec 9.4, 9.5).
+ * CSS transforms on SVG groups pivot about the local 0 0; the components wrap them in translate pairs.
+ */
+
+@layer components {
+  .np-char {
+    display: block;
+    flex: none;
+  }
+
+  /* Line boil (spec 5.1.9): three jittered contours, one visible at a time, 8 fps. */
+  .np-boil__f + .np-boil__f {
+    opacity: 0;
+  }
+  .np-char[data-motion="on"] .np-boil__f {
+    animation: np-boil 0.375s steps(1, end) infinite;
+  }
+  .np-char[data-motion="on"] .np-boil__f:nth-child(2) {
+    animation-delay: -0.125s;
+  }
+  .np-char[data-motion="on"] .np-boil__f:nth-child(3) {
+    animation-delay: -0.25s;
+  }
+
+  /* Idle (spec 5.3): blink every 3 to 5 s for 120 ms, bell sway, breathing on twos. */
+  .np-eye-shut {
+    opacity: 0;
+  }
+  .np-char[data-motion="on"][data-idle="1"] .np-eye-open {
+    animation: np-blink-open var(--np-blink, 4s) steps(1, end) var(--np-blink-delay, 0s) infinite;
+  }
+  .np-char[data-motion="on"][data-idle="1"] .np-eye-shut {
+    animation: np-blink-shut var(--np-blink, 4s) steps(1, end) var(--np-blink-delay, 0s) infinite;
+  }
+  .np-char[data-motion="on"][data-idle="1"] .np-bell {
+    animation: np-bell-sway 1.2s steps(6, jump-none) infinite alternate;
+  }
+  .np-char[data-motion="on"][data-idle="1"] .np-breathe {
+    animation: np-breathe 2s steps(4, end) infinite;
+  }
+
+  /* Talk: the mouth alternates with the open talk mouth at 8 fps. */
+  .np-mouth-b {
+    opacity: 0;
+  }
+  .np-char[data-motion="on"][data-talk="1"] .np-mouth-a {
+    animation: np-talk-a 0.25s steps(1, end) infinite;
+  }
+  .np-char[data-motion="on"][data-talk="1"] .np-mouth-b {
+    animation: np-talk-b 0.25s steps(1, end) infinite;
+  }
+
+  /* Mood loops. */
+  .np-char[data-motion="on"] .np-shake {
+    animation: np-shake 0.2s steps(1, end) infinite;
+  }
+  .np-char[data-motion="on"] .np-dance {
+    animation: np-dance 0.6s steps(1, end) infinite;
+  }
+  .np-char[data-motion="on"][data-mood="dance"] .np-kick-r {
+    animation: np-kick-r 0.6s steps(1, end) infinite;
+  }
+  .np-char[data-motion="on"][data-mood="dance"] .np-kick-l {
+    animation: np-kick-l 0.6s steps(1, end) infinite;
+  }
+  .np-confetti rect {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .np-char[data-motion="on"] .np-confetti rect {
+    animation: np-flutter 0.5s steps(1, end) infinite;
+  }
+  .np-char[data-motion="on"] .np-confetti g:nth-child(3n + 1) rect {
+    animation-delay: -0.17s;
+  }
+  .np-char[data-motion="on"] .np-confetti g:nth-child(3n + 2) rect {
+    animation-delay: -0.33s;
+  }
+  .np-char[data-motion="on"] .np-zzz {
+    animation: np-zzz 1.6s steps(4, end) infinite alternate;
+  }
+
+  /* Rudolph's run cycle: two leg frames at 8 fps (spec 5.5). */
+  .np-run-b {
+    opacity: 0;
+  }
+  .np-char[data-motion="on"] .np-run-a {
+    animation: np-frame-a 0.25s steps(1, end) infinite;
+  }
+  .np-char[data-motion="on"] .np-run-b {
+    animation: np-frame-b 0.25s steps(1, end) infinite;
+  }
+  .np-char[data-motion="on"] .np-run-bob {
+    animation: np-run-bob 0.25s steps(1, end) infinite;
+  }
+
+  /* Rod puppet and flyby sleigh: a slow rock on twos, the reins bounce with the gallop. */
+  .np-char[data-motion="on"] .np-rock {
+    animation: np-rock 1.6s steps(8, jump-none) infinite alternate;
+  }
+  .np-char[data-motion="on"] .np-santa-nod {
+    animation: np-santa-nod 2.4s steps(6, jump-none) infinite alternate;
+  }
+
+  /* Reduced motion wins over everything (spec 9.4). */
+  .reduce-motion .np-char,
+  .reduce-motion .np-char * {
+    animation: none !important;
+  }
+}
+
+@keyframes np-boil {
+  0% { opacity: 1; }
+  33.333% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes np-blink-open {
+  0% { opacity: 1; }
+  97% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes np-blink-shut {
+  0% { opacity: 0; }
+  97% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes np-bell-sway {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+@keyframes np-breathe {
+  0% { transform: scaleY(1); }
+  50% { transform: scaleY(1.015); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes np-talk-a {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes np-talk-b {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes np-shake {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(var(--np-shake-y, -2px)); }
+  100% { transform: translateY(var(--np-shake-y, -2px)); }
+}
+
+@keyframes np-dance {
+  0% { transform: rotate(8deg); }
+  50% { transform: rotate(-8deg); }
+  100% { transform: rotate(-8deg); }
+}
+
+@keyframes np-kick-r {
+  0% { transform: rotate(-20deg); }
+  50% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes np-kick-l {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(20deg); }
+  100% { transform: rotate(20deg); }
+}
+
+@keyframes np-flutter {
+  0% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(28deg) translateY(1px); }
+  100% { transform: rotate(28deg) translateY(1px); }
+}
+
+@keyframes np-zzz {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+
+@keyframes np-frame-a {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes np-frame-b {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes np-run-bob {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+  100% { transform: translateY(-1.5px); }
+}
+
+@keyframes np-rock {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
+}
+
+@keyframes np-santa-nod {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(2deg); }
+}

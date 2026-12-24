@@ -1,0 +1,61 @@
+/* effects.css: v2 styles. Owner is listed in scratchpad/v2-build/CONTRACT.md. Keep component rules inside @layer components; keyframes may stay unlayered. */
+
+@layer components {
+  .np-snow, .np-confetti { position: fixed; left: 0; top: 0; pointer-events: none; }
+  .np-snow { z-index: 12; }
+  .np-confetti { z-index: var(--z-peripheral); }
+
+  .np-garland-anchor { z-index: var(--z-trolls); }
+  .np-garland { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); padding: 0; border: 0; background: none; cursor: var(--cursor-glove); animation: np-garland-in 320ms steps(5, end) both; min-height: 44px; }
+  .np-garland[data-tugged] { animation: np-garland-tug 600ms steps(8, end) both; }
+  /* Only the painted beads, string and baubles take a tug, so the garland never blocks a button under it. */
+  .np-garland { pointer-events: none; }
+  .np-garland svg * { pointer-events: visiblePainted; }
+  .np-garland:focus-visible { outline: 2px dashed var(--color-cocoa); outline-offset: 4px; }
+
+  .np-flyby { position: fixed; left: 0; right: 0; z-index: var(--z-trolls); height: 130px; overflow: hidden; pointer-events: none; }
+  .np-flyby__sleigh { position: absolute; left: 0; top: 0; animation: np-fly 3200ms linear both; will-change: transform; }
+  .np-flyby__drop { position: absolute; left: 40%; top: 80px; animation: np-drop 1100ms steps(11, end) 1100ms both; }
+  .np-santa-was-here { position: fixed; right: 24px; z-index: var(--z-trolls); transform: rotate(-6deg); padding: 6px 16px; border: 3px solid var(--color-red); color: var(--color-red); background: var(--color-ivory); font: 400 22px/1.1 var(--font-wood); pointer-events: none; }
+
+  .np-warning { position: fixed; left: 0; right: 0; z-index: calc(var(--z-head) - 1); display: flex; justify-content: center; pointer-events: none; animation: np-warn 2500ms steps(10, end) both; }
+  .np-warning > * { max-width: min(760px, calc(100vw - 16px)); }
+  .np-warning .np-hazard-band { position: relative; padding: var(--np-hazard-w, 10px); border: 2px solid var(--color-cocoa); background: var(--color-snow); box-shadow: var(--shadow-press); }
+  .np-warning .np-hazard-band__stripes { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  .np-warning .np-hazard-band__face { position: relative; padding: 8px 18px; background: var(--color-snow) var(--grain); border: 2px solid var(--color-cocoa); color: var(--color-cocoa); font: 400 22px/1.15 var(--font-wood); text-align: center; text-transform: none; }
+  .np-warning .np-hazard-band--compact .np-hazard-band__face { font-size: 18px; padding: 6px 12px; }
+  .np-warning[data-reduced] { animation: np-warn-fade 2500ms linear both; }
+
+  .np-soldier { position: fixed; left: 0; bottom: calc(112px + env(safe-area-inset-bottom)); z-index: var(--z-trolls); pointer-events: none; animation: np-march linear both; }
+  .np-soldier__l1 { animation: np-leg 400ms steps(2, end) infinite; transform-origin: 14px 43px; }
+  .np-soldier__l2 { animation: np-leg 400ms steps(2, end) infinite reverse; transform-origin: 26px 43px; }
+  .np-soldier[data-reduced] { animation: none; left: 50%; }
+  .np-soldier[data-reduced] .np-soldier__l1, .np-soldier[data-reduced] .np-soldier__l2 { animation: none; }
+
+  .np-follower { position: fixed; inset: 0; z-index: var(--z-trolls); pointer-events: none; }
+  .np-follower__twine { position: absolute; inset: 0; }
+  .np-follower__gift { position: absolute; left: 0; top: 0; width: 28px; height: 28px; will-change: transform; }
+
+  .np-proofmarks { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 5; pointer-events: none; overflow: visible; }
+  .np-pm__draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: np-draw 400ms steps(8, end) forwards; }
+  .np-pm { animation: np-pm-in 400ms steps(8, end) both; }
+  .np-proofmarks[data-erasing] .np-pm { animation: np-pm-out 300ms linear 600ms forwards; }
+  .np-proofmarks[data-erasing][data-reduced] .np-pm { animation: np-pm-out 300ms linear forwards; }
+  .np-proofmarks[data-reduced] .np-pm__draw { animation: none; stroke-dashoffset: 0; }
+  .np-proofmarks[data-reduced] .np-pm { animation: none; }
+  .np-eraser { position: fixed; inset: 0; z-index: 74; pointer-events: none; overflow: hidden; }
+  .np-eraser__block { position: absolute; left: -120px; top: -60px; width: 96px; height: 56px; background: var(--color-brick); border: 2px solid var(--color-cocoa); box-shadow: var(--shadow-press); animation: np-erase 600ms steps(12, end) both; transform-origin: 50% 50%; }
+  .np-eraser__sleeve { position: absolute; left: 0; top: 0; bottom: 0; width: 55%; background: var(--color-snow); border-right: 2px solid var(--color-cocoa); }
+}
+@keyframes np-garland-in { from { transform: translateX(-50%) translateY(-24px); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+@keyframes np-garland-tug { 0% { transform: translateX(-50%); } 40% { transform: translateX(-50%) translateY(-40px); } 100% { transform: translateX(-50%); } }
+@keyframes np-fly { from { transform: translateX(-240px); } to { transform: translateX(calc(100vw + 40px)); } }
+@keyframes np-drop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(160px) rotate(40deg); opacity: 1; } }
+@keyframes np-warn { 0% { transform: translateY(-100%); } 12% { transform: translateY(0); } 88% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
+@keyframes np-warn-fade { 0% { opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes np-march { from { transform: translateX(-60px); } to { transform: translateX(calc(100vw + 60px)); } }
+@keyframes np-leg { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes np-draw { to { stroke-dashoffset: 0; } }
+@keyframes np-pm-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes np-pm-out { to { opacity: 0; } }
+@keyframes np-erase { from { transform: translate(0, 0) rotate(20deg); } to { transform: translate(calc(100vw + 240px), calc(100vh + 160px)) rotate(20deg); } }

@@ -1,0 +1,1446 @@
+/* rooms/wishes.css: Chapter II, The Letters Office (spec 8.2). Owner: room-wishes-office.
+ * Also holds the wo- pieces shared with Santa's Office (impressions, red pencil, ink strip, stopwatch). */
+
+@layer components {
+  /* ------------------------------------------------------------------ shared pieces (wo-) */
+  .wo-impression {
+    text-align: center;
+    pointer-events: none;
+    isolation: isolate;
+  }
+
+  .wo-impression[data-ink="red"] { color: var(--color-red); }
+  .wo-impression[data-ink="burgundy"] { color: var(--color-burgundy); }
+  .wo-impression[data-ink="spruce"] { color: var(--color-spruce); }
+
+  /* Small words keep full ink; only the border wears (CRITIC #22). */
+  .wo-impression[data-small] {
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .wo-impression[data-small]::before {
+    -webkit-mask: var(--mask-stamp);
+    mask: var(--mask-stamp);
+  }
+
+  .wo-impression__line {
+    display: block;
+    line-height: 1.05;
+  }
+
+  .wo-impression--slam {
+    animation: wo-slam 160ms var(--ease-stamp) both;
+  }
+
+  .wo-pencil {
+    display: inline-block;
+    font-weight: 700;
+    font-size: var(--pencil-size, 20px);
+    line-height: 1.2;
+    rotate: var(--pencil-rot, -3deg);
+    color: var(--color-red);
+    font-variation-settings: "BNCE" calc(var(--hand-bnce) + 20);
+  }
+
+  .wo-pencil[data-tone="dark"] { color: var(--color-pencil); }
+  .wo-pencil[data-tone="burgundy"] { color: var(--color-burgundy); }
+
+  .wo-pencil--write {
+    animation: wo-write 500ms steps(8, end) both;
+  }
+
+  .wo-stopwatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px 4px 6px;
+    background: var(--color-kraft) var(--grain);
+    color: var(--color-cocoa);
+    font-family: var(--font-typed);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    box-shadow: var(--shadow-paper);
+    rotate: -1.5deg;
+    white-space: nowrap;
+  }
+
+  .wo-inkstrip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .wo-inkstrip__track {
+    position: relative;
+    flex: 1 1 auto;
+    height: 34px;
+    border: 2px solid var(--color-cocoa);
+    background: var(--color-aged) var(--grain);
+    overflow: hidden;
+  }
+
+  .wo-inkstrip__ink {
+    position: absolute;
+    inset: 0;
+    background: var(--color-cocoa);
+    transform-origin: 0 50%;
+    transition: transform 120ms linear;
+  }
+
+  .wo-inkstrip__label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-family: var(--font-typed);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--color-snow);
+    white-space: nowrap;
+  }
+
+  .wo-inkstrip__jam {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4%;
+    min-width: 10px;
+    background: var(--color-red);
+    border-left: 2px solid var(--color-cocoa);
+  }
+
+  .wo-inkstrip[data-twitch] .wo-inkstrip__track {
+    translate: 1px 0;
+  }
+
+  .wo-inkstrip__pct {
+    flex: none;
+    min-width: 3.2ch;
+    font-family: var(--font-wood);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--color-red);
+    text-align: right;
+  }
+
+  /* ------------------------------------------------------------------ the room */
+  .wl-room {
+    position: relative;
+    isolation: isolate;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+    color: var(--color-cocoa);
+  }
+
+  /* ------------------------------------------------------------------ envelope header (spec 3.4) */
+  .wl-envelope {
+    position: relative;
+    max-width: 1100px;
+    min-height: 220px;
+    margin: 0 auto;
+    padding: 30px 38px 26px;
+    background: var(--color-snow) var(--grain);
+    box-shadow: var(--shadow-paper);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 216px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "ret post"
+      "addr post";
+    column-gap: 20px;
+  }
+
+  .wl-airmail {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .wl-envelope__return {
+    grid-area: ret;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-self: start;
+    padding-top: 4px;
+  }
+
+  .wl-envelope__chapter {
+    font-family: var(--font-fell-sc);
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  .wl-envelope__from {
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.2;
+    color: var(--color-walnut);
+  }
+
+  .wl-envelope__paravion {
+    position: absolute;
+    left: 38px;
+    bottom: 26px;
+    padding: 5px 10px 4px;
+    background: var(--color-ice);
+    color: var(--color-cocoa);
+    border: 1.5px solid var(--color-cocoa);
+    font-family: var(--font-fell-sc);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    rotate: -1.5deg;
+  }
+
+  .wl-envelope__addressblock {
+    grid-area: addr;
+    position: relative;
+    align-self: center;
+    justify-self: center;
+    padding: 10px 0 18px 7%;
+  }
+
+  .wl-envelope__address {
+    margin: 0;
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: clamp(38px, 2rem + 2.2vw, 60px);
+    line-height: 1.02;
+    color: var(--color-cocoa);
+    text-wrap: initial;
+  }
+
+  .wl-envelope__line1,
+  .wl-envelope__line2 {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .wl-envelope__line2 {
+    padding-left: 1.6em;
+  }
+
+  .wl-envelope__note {
+    position: absolute;
+    right: -12px;
+    bottom: -14px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    translate: 100% 0;
+    white-space: nowrap;
+  }
+
+  .wl-envelope__arrow {
+    flex: none;
+    margin-bottom: 14px;
+  }
+
+  .wl-envelope__postage {
+    grid-area: post;
+    justify-self: end;
+    align-self: start;
+  }
+
+  .wl-postage {
+    position: relative;
+    display: block;
+    width: 216px;
+    height: 150px;
+  }
+
+  .wl-postage__stamp {
+    position: absolute;
+    right: 4px;
+    top: 0;
+    width: 104px;
+    rotate: 3deg;
+  }
+
+  .wl-postage__mark {
+    position: absolute;
+    left: 40px;
+    top: 34px;
+    width: 176px;
+    rotate: -7deg;
+    mix-blend-mode: multiply;
+  }
+
+  .wl-intro {
+    max-width: 44ch;
+    margin: 30px auto 26px;
+    text-align: center;
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: clamp(19px, 1.05rem + 0.5vw, 23px);
+    line-height: 1.35;
+    color: var(--color-walnut);
+  }
+
+  /* ------------------------------------------------------------------ the floor: desk and yard */
+  .wl-floor {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .wl-desk {
+    position: relative;
+    padding: 34px 30px 30px;
+    background-color: var(--color-walnut);
+    background-image: var(--tile-wood), var(--tile-planks);
+    background-size: 300px 112px, 8px 56px;
+    border: 2.5px solid var(--color-cocoa);
+    border-radius: var(--radius-plate);
+    box-shadow: inset 0 0 0 4px var(--color-umber), var(--shadow-paper);
+    color: var(--color-snow);
+  }
+
+  .wl-desk__paper {
+    position: relative;
+  }
+
+  .wl-desk__tube {
+    position: absolute;
+    inset: -6px -4px;
+    z-index: 3;
+  }
+
+  /* ------------------------------------------------------------------ the letter (spec 7.9) */
+  .wl-letter-wrap {
+    position: relative;
+  }
+
+  .wl-letter {
+    --rule-offset: 13px;
+    --margin-rule: 46px;
+    padding: 20px 28px 22px 62px;
+    color: var(--color-cocoa);
+  }
+
+  .wl-letter__top {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    height: 64px;
+  }
+
+  .wl-letter__dear {
+    min-width: 0;
+    margin: 0;
+    font-family: var(--font-script);
+    font-size: 40px;
+    line-height: 64px;
+    translate: 0 -2px;
+    white-space: nowrap;
+  }
+
+  .wl-letter__fresh {
+    align-self: center;
+    font-size: 17px;
+    color: var(--color-walnut);
+    rotate: -2deg;
+  }
+
+  .wl-letter__bottle {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    margin-top: -8px;
+    margin-right: -10px;
+  }
+
+  .wl-letter__count {
+    font-family: var(--font-typed);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    padding-bottom: 6px;
+    color: var(--color-walnut);
+    white-space: nowrap;
+  }
+
+  .wl-letter__count[data-lie] {
+    color: var(--color-red);
+    font-size: 15px;
+  }
+
+  .wl-ink-level {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transform: scaleY(var(--lvl, 1));
+    transition: transform 260ms var(--ease-paper);
+  }
+
+  .wl-letter__text {
+    display: block;
+    width: 100%;
+    height: 192px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    resize: none;
+    overflow-y: auto;
+    font-size: 20px;
+    line-height: 32px;
+    color: var(--color-cocoa);
+    caret-color: var(--color-red);
+  }
+
+  .wl-letter__text::placeholder {
+    color: rgb(90 58 40 / 0.7);
+  }
+
+  .wl-letter__text:focus-visible {
+    outline: 2px dashed var(--color-cocoa);
+    outline-offset: 2px;
+  }
+
+  .wl-letter__from {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 10px;
+    height: 64px;
+    padding-bottom: 11px;
+  }
+
+  .wl-letter__fromlabel {
+    font-family: var(--font-fell-sc);
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    padding-bottom: 8px;
+  }
+
+  .wl-letter__fromfield {
+    width: min(240px, 60%);
+    height: 40px;
+    padding: 0 4px 2px;
+    border: 0;
+    border-bottom: 1.5px solid var(--color-cocoa);
+    background: transparent;
+    font-size: 20px;
+    line-height: 38px;
+    color: var(--color-cocoa);
+  }
+
+  .wl-letter__fromfield::placeholder {
+    color: rgb(90 58 40 / 0.7);
+  }
+
+  .wl-letter__fromfield:focus,
+  .wl-letter__fromfield:focus-visible {
+    outline: none;
+    border-bottom: 2.5px solid var(--color-red);
+  }
+
+  .wl-letter__error {
+    position: absolute;
+    left: 62px;
+    bottom: 18px;
+  }
+
+  /* WS3: a red-pencil loop around the start of line 1. */
+  .wl-letter__loop {
+    position: absolute;
+    left: 52px;
+    top: 82px;
+    width: 128px;
+    height: 34px;
+    border: 2.2px solid var(--color-red);
+    border-radius: 50%;
+    rotate: -3deg;
+    pointer-events: none;
+    animation: wo-fade 300ms steps(4) both;
+  }
+
+  .wl-margin {
+    position: absolute;
+    top: 8px;
+    left: 44%;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: start;
+    gap: 0 6px;
+    pointer-events: none;
+  }
+
+  .wl-margin__arrow {
+    grid-row: span 2;
+    margin-top: 16px;
+    animation: wo-write 400ms steps(6, end) both;
+  }
+
+  .wl-margin__undo {
+    pointer-events: auto;
+    justify-self: start;
+    font-size: 15px;
+  }
+
+  /* ------------------------------------------------------------------ post row: stamp and send */
+  .wl-post {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 20px 26px;
+    margin-top: 30px;
+  }
+
+  .wl-lick {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .wl-lick__btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 118px;
+    height: 132px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-snow);
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .wl-lick__ring {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 118px;
+    height: 118px;
+    translate: -50% 0;
+    overflow: visible;
+  }
+
+  .wl-lick__track {
+    fill: rgb(43 27 18 / 0.3);
+    stroke: var(--color-gold-hi);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+  }
+
+  .wl-lick__fill {
+    fill: none;
+    stroke: var(--color-red);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - var(--hold, 0));
+    rotate: -90deg;
+    transform-origin: 60px 60px;
+  }
+
+  .wl-lick[data-state="licked"] .wl-lick__fill {
+    stroke: var(--color-spruce);
+    stroke-dashoffset: 0;
+  }
+
+  .wl-lick[data-state="too-dry"] .wl-lick__track {
+    stroke: var(--color-pencil);
+  }
+
+  .wl-lick__stamp {
+    position: relative;
+    display: block;
+    width: 62px;
+    margin-top: -14px;
+    transition: rotate var(--dur-s) var(--ease-paper), scale var(--dur-s) var(--ease-paper);
+    rotate: -4deg;
+  }
+
+  .wl-lick__btn[data-holding="true"] .wl-lick__stamp {
+    scale: 1.06;
+    rotate: 2deg;
+  }
+
+  .wl-lick[data-nudge] .wl-lick__stamp {
+    animation: wl-nudge 640ms steps(8) both;
+  }
+
+  .wl-lick__ok {
+    position: absolute;
+    right: -16px;
+    bottom: -6px;
+  }
+
+  .wl-lick__cap {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    font-family: var(--font-fell-sc);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--color-snow);
+  }
+
+  .wl-lick__hint {
+    max-width: 17ch;
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--color-aged);
+  }
+
+  .wl-lick__hint .wo-pencil {
+    color: var(--color-pencil);
+  }
+
+  .wl-send {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-right: 56px;
+  }
+
+  .wl-send__hint {
+    min-height: 26px;
+    margin: 0;
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--color-aged);
+  }
+
+  .wl-send__hint .wo-pencil {
+    color: var(--color-pencil);
+  }
+
+  /* ------------------------------------------------------------------ the pillar box */
+  .wl-pillar {
+    position: relative;
+  }
+
+  .wl-pillar--desk {
+    width: 140px;
+    margin: 18px 6px 0 auto;
+  }
+
+  .wl-pillar--phone {
+    display: none;
+  }
+
+  .wl-pillarbox {
+    display: block;
+    width: 100%;
+    transform-origin: 50% 100%;
+  }
+
+  .wl-pillarbox--shudder {
+    animation: wl-shudder 420ms steps(6) both;
+  }
+
+  .wl-spat {
+    position: absolute;
+    right: calc(100% + 10px);
+    bottom: 4px;
+    width: 116px;
+    pointer-events: none;
+  }
+
+  .wl-spat[data-show] {
+    animation: wo-fade 150ms linear both;
+  }
+
+  .wl-spat > svg {
+    display: block;
+    rotate: -8deg;
+  }
+
+  .wl-spat__stamp {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    translate: -50% -50%;
+    white-space: nowrap;
+  }
+
+  .wl-flyer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 116px;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 9;
+  }
+
+  /* ------------------------------------------------------------------ the yard: clothesline */
+  .wl-yard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .wl-line {
+    position: relative;
+    padding-top: 88px;
+    margin: 0;
+  }
+
+  .wl-line__label {
+    position: absolute;
+    top: 6px;
+    left: 4px;
+    max-width: 260px;
+    padding: 10px 14px 9px 16px;
+    background: var(--color-aged) var(--grain);
+    border: 1.5px solid var(--color-cocoa);
+    box-shadow: var(--shadow-paper);
+    rotate: -2deg;
+  }
+
+  .wl-line__tack {
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    width: 14px;
+    height: 14px;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: var(--color-gold);
+    box-shadow: inset 2px 2px 0 var(--color-gold-hi), inset -1.5px -1.5px 0 var(--color-gold-lo), 0 0 0 1.5px var(--color-cocoa);
+  }
+
+  .wl-line__title {
+    margin: 0;
+    font-family: var(--font-fell-sc);
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+
+  .wl-line__caption {
+    margin: 3px 0 0;
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--color-walnut);
+  }
+
+  .wl-line__vertical {
+    display: none;
+  }
+
+  .wl-line__row {
+    position: relative;
+    height: 200px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wl-line__twine {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+  }
+
+  .wl-twine {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .wl-line__nail {
+    position: absolute;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    box-shadow: inset 2px 2px 0 var(--color-gold-hi), 0 0 0 1.5px var(--color-cocoa);
+    z-index: 1;
+  }
+
+  .wl-line__nail[data-side="l"] { left: -5px; }
+  .wl-line__nail[data-side="r"] { right: -5px; }
+
+  .wl-env-wrap {
+    position: absolute;
+    left: calc(var(--f) * 100%);
+    top: var(--y);
+    width: min(168px, 31%);
+    translate: -50% 0;
+    rotate: var(--tilt);
+    transform-origin: 50% 0;
+    z-index: calc(4 - var(--i) % 3);
+  }
+
+  .wl-env-wrap__peg {
+    position: absolute;
+    left: 50%;
+    top: -16px;
+    translate: -50% 0;
+    z-index: 2;
+    line-height: 0;
+  }
+
+  .wl-env {
+    position: relative;
+    margin: 4px 0 0;
+    min-height: 116px;
+    padding: 12px 12px 30px 12px;
+    background: var(--color-snow) var(--grain);
+    box-shadow: var(--shadow-paper);
+    transform-origin: 82% 0;
+    transition: transform 420ms var(--ease-paper);
+    isolation: isolate;
+  }
+
+  .wl-env[data-paper="kraft"] {
+    background-color: var(--color-kraft);
+  }
+
+  .wl-env-wrap[data-mine] .wl-env {
+    outline: 1.5px dashed rgb(43 27 18 / 0.45);
+    outline-offset: -6px;
+  }
+
+  .wl-env__stamp {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 18px;
+    height: 22px;
+    background: var(--color-red);
+    box-shadow: inset 0 0 0 2px var(--color-snow), 0 0 0 1px var(--color-cocoa);
+  }
+
+  .wl-env__text {
+    margin: 0;
+    padding-right: 22px;
+    font-size: 16px;
+    line-height: 1.25;
+    color: var(--color-cocoa);
+    overflow-wrap: anywhere;
+  }
+
+  .wl-env__from {
+    margin: 6px 0 0;
+    font-family: var(--font-fell-sc);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--color-walnut);
+  }
+
+  .wl-env[data-paper="kraft"] .wl-env__from {
+    color: var(--color-cocoa);
+  }
+
+  .wl-env__status {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    font-size: 12px;
+  }
+
+  .wl-env-wrap[data-fallen] .wl-env {
+    transform: translateY(20px) rotate(12deg);
+    transition: transform 320ms var(--ease-drop);
+  }
+
+  /* ------------------------------------------------------------------ the wishing machine */
+  .wl-machine {
+    display: grid;
+    grid-template-columns: 214px minmax(0, 1fr);
+    gap: 18px 28px;
+    align-items: end;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 2px solid rgb(43 27 18 / 0.55);
+  }
+
+  .wl-machine__body {
+    position: relative;
+  }
+
+  .wl-machine__art {
+    display: block;
+    width: 100%;
+  }
+
+  .wl-machine__maker {
+    margin: 8px 0 0;
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--color-aged);
+  }
+
+  .wl-machine__pull {
+    position: absolute;
+    right: -26px;
+    top: 18px;
+    z-index: 2;
+  }
+
+  .wl-lever {
+    transform-box: view-box;
+    transform-origin: 190px 176px;
+    transition: transform 240ms var(--ease-stamp);
+  }
+
+  .wl-lever[data-state="pulled"] {
+    transform: rotate(78deg);
+  }
+
+  .wl-lever[data-state="off"] {
+    transform: translate(-26px, 118px) rotate(152deg);
+    transition: transform 520ms var(--ease-drop);
+  }
+
+  .wl-machine__chip {
+    position: absolute;
+    right: -6px;
+    top: -10px;
+    z-index: 3;
+    padding: 6px 12px 7px;
+    background: var(--color-kraft) var(--grain);
+    color: var(--color-cocoa);
+    box-shadow: var(--shadow-paper);
+    rotate: 4deg;
+    font-size: 17px;
+    clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
+    padding-left: 16px;
+    animation: wl-chip 1.4s var(--ease-paper) both;
+  }
+
+  .wl-machine__out {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 150px;
+    padding-bottom: 36px;
+  }
+
+  .wl-ticket {
+    position: relative;
+    display: flex;
+    width: min(100%, 330px);
+    min-height: 118px;
+    background: var(--color-buff) var(--grain);
+    color: var(--color-cocoa);
+    box-shadow: var(--shadow-paper);
+    rotate: -2deg;
+    animation: wl-print 620ms steps(6, end) both;
+  }
+
+  .wl-ticket--empty {
+    min-height: 64px;
+    background: transparent;
+    box-shadow: none;
+    border: 1.5px dashed rgb(251 246 234 / 0.45);
+    animation: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wl-ticket__slotline {
+    font-family: var(--font-fell-sc);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--color-aged);
+  }
+
+  .wl-ticket__stub {
+    flex: none;
+    width: 34px;
+    border-right: 2px dashed rgb(43 27 18 / 0.5);
+    display: grid;
+    place-items: center;
+  }
+
+  .wl-ticket__stub span {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-family: var(--font-typed);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .wl-ticket__main {
+    flex: 1 1 auto;
+    padding: 10px 14px 10px 14px;
+    min-width: 0;
+  }
+
+  .wl-ticket__head {
+    margin: 0 0 4px;
+    font-family: var(--font-wood);
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--color-burgundy);
+  }
+
+  .wl-ticket__text {
+    margin: 0;
+    font-family: var(--font-typed);
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .wl-ticket__struck {
+    text-decoration: line-through;
+    text-decoration-thickness: 2.5px;
+    text-decoration-color: var(--color-cocoa);
+    opacity: 0.7;
+  }
+
+  .wl-ticket__fix {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .wl-ticket__foot {
+    margin: 6px 0 0;
+    font-family: var(--font-fell);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--color-walnut);
+  }
+
+  .wl-ticket[data-typo] .wl-ticket__text {
+    color: var(--color-cocoa);
+  }
+
+  .wl-ticket__acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    align-items: center;
+  }
+
+  /* ------------------------------------------------------------------ the pneumatic tube (loader 7) */
+  .wl-tube {
+    position: relative;
+    height: 100%;
+    min-height: 100%;
+    padding: 18px 22px 18px;
+    background: var(--color-aged) var(--grain);
+    border: 2px solid var(--color-cocoa);
+    box-shadow: var(--shadow-lift);
+    color: var(--color-cocoa);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: wo-rise 260ms var(--ease-paper) both;
+  }
+
+  .wl-tube__kicker {
+    margin: 0;
+    font-family: var(--font-fell-sc);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--color-burgundy);
+  }
+
+  .wl-tube__title {
+    margin: 0;
+    font-family: var(--font-fell);
+    font-weight: 400;
+    font-size: clamp(24px, 1.2rem + 1vw, 30px);
+    line-height: 1.1;
+  }
+
+  .wl-tube__art {
+    flex: 1 1 auto;
+    display: grid;
+    align-items: center;
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .wl-wedged {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+
+  .wl-wedged--wiggle {
+    animation: wl-wiggle 0.5s steps(2) infinite;
+  }
+
+  .wl-puff {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: wl-puff 1.2s steps(4) infinite;
+  }
+
+  .wl-puff:nth-child(2) { animation-delay: 0.3s; }
+  .wl-puff:nth-child(3) { animation-delay: 0.6s; }
+
+  .wl-tube__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    min-height: 28px;
+  }
+
+  .wl-tube__line {
+    font-family: var(--font-typed);
+    font-size: 15px;
+    letter-spacing: 0.03em;
+  }
+
+  .wl-tube__cancel {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  /* ------------------------------------------------------------------ tablet: stack the yard */
+  @media (max-width: 1023.98px) {
+    .wl-floor {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wl-yard {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 140px;
+      align-items: end;
+      gap: 20px;
+    }
+  }
+
+  /* ------------------------------------------------------------------ phones (spec 8.2 mobile) */
+  @media (max-width: 767.98px) {
+    .wl-room {
+      padding: 16px 14px calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .wl-envelope {
+      min-height: 0;
+      padding: 20px 20px 18px;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      column-gap: 10px;
+    }
+
+    .wl-envelope__chapter { font-size: 14px; }
+    .wl-envelope__from { display: none; }
+
+    .wl-envelope__paravion {
+      position: static;
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .wl-envelope__addressblock {
+      justify-self: start;
+      padding: 12px 0 6px 0;
+    }
+
+    .wl-envelope__address {
+      font-size: 38px;
+    }
+
+    .wl-envelope__line2 { padding-left: 0.9em; }
+
+    .wl-envelope__note {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      translate: none;
+      margin: 4px 0 0 0.6em;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      white-space: normal;
+    }
+
+    .wl-envelope__arrow { display: none; }
+
+    .wl-postage {
+      width: 82px;
+      height: 92px;
+    }
+
+    .wl-postage__stamp {
+      width: 64px;
+      right: 2px;
+    }
+
+    .wl-postage__mark {
+      left: -30px;
+      top: 22px;
+      width: 112px;
+    }
+
+    .wl-intro {
+      margin: 22px auto 18px;
+    }
+
+    .wl-desk {
+      padding: 18px 12px 22px;
+    }
+
+    .wl-letter {
+      --margin-rule: 34px;
+      padding: 18px 16px 20px 46px;
+      --rule-offset: 11px;
+    }
+
+    .wl-letter__dear { font-size: 36px; }
+    .wl-letter__bottle { margin-right: 0; }
+    .wl-letter__text { height: 256px; font-size: 19px; }
+    .wl-letter__error { left: 46px; }
+    .wl-letter__loop { left: 38px; top: 80px; width: 110px; }
+
+    .wl-margin {
+      position: relative;
+      left: auto;
+      right: auto;
+      top: auto;
+      margin: 8px 0 0 6px;
+      grid-template-columns: auto auto;
+      gap: 0 14px;
+      align-items: center;
+    }
+
+    .wl-margin__arrow { display: none; }
+
+    .wl-post {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "lick lick"
+        "send pillar";
+      gap: 14px 12px;
+      margin-top: 22px;
+    }
+
+    .wl-lick { grid-area: lick; }
+    .wl-send { grid-area: send; padding-right: 0; }
+
+    .wl-pillar--phone {
+      display: block;
+      grid-area: pillar;
+      width: 76px;
+      align-self: end;
+    }
+
+    .wl-pillar--desk { display: none; }
+
+    .wl-pillar--phone .wl-spat {
+      right: 92%;
+      bottom: 64%;
+      width: 100px;
+    }
+
+    .wl-machine {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      margin-top: 26px;
+    }
+
+    .wl-machine__body { width: 200px; }
+    .wl-machine__pull { right: -44px; }
+    .wl-machine__out { align-items: center; width: 100%; padding-bottom: 8px; }
+    .wl-ticket__acts { justify-content: center; }
+
+    .wl-yard {
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* CRITIC #34: one vertical line on phones, not a carousel. */
+    .wl-line { padding-top: 92px; }
+
+    .wl-line__vertical {
+      display: block;
+      position: absolute;
+      left: 22px;
+      top: 70px;
+      bottom: 6px;
+      width: 5px;
+      background: var(--tile-twine-v) 0 0 / 5px 6px repeat-y;
+    }
+
+    .wl-line__row {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-bottom: 20px;
+    }
+
+    .wl-line__twine { display: none; }
+
+    .wl-env-wrap {
+      position: relative;
+      left: auto;
+      top: auto;
+      translate: none;
+      width: min(80%, 300px);
+      margin-left: 46px;
+      rotate: calc(var(--tilt) * 0.6 + 1.5deg);
+      transform-origin: 0 0;
+    }
+
+    .wl-env-wrap:nth-child(odd) { margin-left: 58px; }
+
+    .wl-env-wrap__peg {
+      left: -18px;
+      top: 4px;
+      translate: 0 0;
+      rotate: 90deg;
+    }
+
+    .wl-env { min-height: 0; }
+  }
+
+  @media (max-width: 359.98px) {
+    .wl-envelope__address { font-size: 34px; }
+    .wl-desk { padding: 14px 8px 18px; }
+    .wl-lick__hint { font-size: 16px; }
+    .wl-letter__top { min-width: 0; max-width: 100%; gap: 6px; }
+    .wl-letter { overflow-x: clip; }
+    .wl-letter__dear { font-size: 30px; }
+    .wl-letter__fresh { display: none; }
+    .wl-letter__count { font-size: 12px; }
+  }
+
+  /* Swing on hover: clothesline envelopes are on the 9.1 whitelist. */
+  @media (hover: hover) and (pointer: fine) {
+    .wl-env-wrap:not([data-fallen]):hover {
+      animation: wl-swing 700ms var(--ease-paper);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ keyframes */
+@keyframes wo-slam {
+  0% { scale: 1.6; opacity: 0; }
+  70% { scale: 1; opacity: 1; }
+  80% { scale: 1 0.94; }
+  100% { scale: 1; opacity: 1; }
+}
+
+@keyframes wo-write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes wo-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wo-rise {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes wl-swing {
+  0% { rotate: var(--tilt); }
+  25% { rotate: calc(var(--tilt) + 2deg); }
+  50% { rotate: calc(var(--tilt) - 2deg); }
+  75% { rotate: calc(var(--tilt) + 1deg); }
+  100% { rotate: var(--tilt); }
+}
+
+@keyframes wl-shudder {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -2deg; }
+  40% { rotate: 2deg; }
+  60% { rotate: -1.5deg; }
+  80% { rotate: 1deg; }
+}
+
+@keyframes wl-nudge {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -4px 0; }
+  50% { translate: 4px 0; }
+  75% { translate: -2px 0; }
+}
+
+@keyframes wl-wiggle {
+  0% { rotate: -3deg; }
+  100% { rotate: 3deg; }
+}
+
+@keyframes wl-puff {
+  0% { opacity: 0; scale: 0.6; translate: 0 0; }
+  50% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1.2; translate: -10px -8px; }
+}
+
+@keyframes wl-print {
+  from { clip-path: inset(0 0 100% 0); translate: 0 -10px; }
+  to { clip-path: inset(0 0 0 0); translate: 0 0; }
+}
+
+@keyframes wl-chip {
+  0% { opacity: 0; scale: 0.6; }
+  14% { opacity: 1; scale: 1.05; }
+  22% { scale: 1; }
+  86% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -6px; }
+}
+
+/* Reduced motion (spec 9.4): no swings, wiggles, puffs, shudders or writing wipes; fades stay. */
+html.reduce-motion .wl-env-wrap,
+html.reduce-motion .wl-wedged--wiggle,
+html.reduce-motion .wl-puff,
+html.reduce-motion .wl-pillarbox--shudder,
+html.reduce-motion .wl-lick[data-nudge] .wl-lick__stamp,
+html.reduce-motion .wo-pencil--write,
+html.reduce-motion .wl-margin__arrow,
+html.reduce-motion .wo-impression--slam {
+  animation: none;
+}
+
+html.reduce-motion .wl-ticket {
+  animation: wo-fade 150ms linear both;
+}
+
+html.reduce-motion .wl-env,
+html.reduce-motion .wl-lever,
+html.reduce-motion .wl-ink-level,
+html.reduce-motion .wo-inkstrip__ink,
+html.reduce-motion .wl-lick__stamp {
+  transition: none;
+}
+
+html.reduce-motion .wo-inkstrip[data-twitch] .wo-inkstrip__track {
+  translate: none;
+}

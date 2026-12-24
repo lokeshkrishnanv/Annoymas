@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Engine lab</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // ?fresh=1 clears the session record, ?fresh=2 also the merrychaos: localStorage keys (before the engine hydrates).
+      (function () {
+        var f = new URLSearchParams(location.search).get('fresh');
+        try {
+          if (f === '1' || f === '2') sessionStorage.removeItem('merrychaos:session');
+          if (f === '2') Object.keys(localStorage).filter(function (k) { return k.indexOf('merrychaos:') === 0; }).forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/dev/engine-lab.tsx"></script>
+  </body>
+</html>

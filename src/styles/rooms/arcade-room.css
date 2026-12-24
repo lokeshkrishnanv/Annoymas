@@ -1,0 +1,265 @@
+/* rooms/arcade-room.css: the arcade ROOM (spec 8.3 Place, Room composition, Positions). Owner: room-arcade.
+   Imported by arcade.css. Desktop: a 940 px tall boiler room, cabinets scale with the room width. */
+
+@layer components {
+  .arc-view { position: relative; }
+  .arc-view[data-mode="play"] .arc-room { display: none; }
+  .arc-view__fade { animation: arc-fade-in 360ms var(--ease-paper) both; }
+
+  .arc-room {
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: 940px;
+    background-color: color-mix(in srgb, var(--color-burgundy) 62%, var(--color-umber));
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='4'%3E%3Crect width='3' height='4' fill='%232B1B12' fill-opacity='0.2'/%3E%3C/svg%3E"),
+      var(--grain-light);
+    background-size: 56px 100%, 220px 220px;
+    border-bottom: 3px solid var(--color-cocoa);
+  }
+  .arc-room__wainscot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 560px;
+    height: 150px;
+    border-top: 6px solid var(--color-gold);
+    box-shadow: inset 0 3px 0 var(--color-gold-hi), 0 -2px 0 var(--color-cocoa);
+    background-color: var(--color-walnut);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='122' height='4'%3E%3Crect x='118' width='3' height='4' fill='%232B1B12' fill-opacity='0.55'/%3E%3C/svg%3E"),
+      var(--arc-wood-tile), var(--grain-light);
+    background-size: 122px 100%, 300px 112px, 220px 220px;
+  }
+  .arc-room__baseboard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 710px;
+    height: 16px;
+    background: var(--color-gold);
+    box-shadow: inset 0 3px 0 var(--color-gold-hi), inset 0 -3px 0 var(--color-gold-lo), 0 2px 0 var(--color-cocoa), 0 -2px 0 var(--color-cocoa);
+  }
+  .arc-room__floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 726px;
+    bottom: 0;
+    background-color: var(--color-umber);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='173' height='4'%3E%3Crect x='170' width='2' height='4' fill='%232B1B12' fill-opacity='0.7'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='60'%3E%3Crect y='58' width='4' height='2' fill='%232B1B12' fill-opacity='0.6'/%3E%3C/svg%3E"),
+      var(--grain);
+    background-size: 173px 100%, 4px 60px, 220px 220px;
+  }
+  .arc-room__floor::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 14px;
+    background: rgba(43, 27, 18, 0.35);
+  }
+  .arc-room .arc-room__marquee { position: absolute; z-index: 4; left: 50%; top: 0; translate: -50% 0; width: min(540px, 38cqi); }
+  .arc-room .arc-room__tin { position: absolute; z-index: 3; right: 3.2cqi; top: 62px; rotate: 1.2deg; }
+  .arc-room .arc-room__poster { position: absolute; z-index: 3; right: 19cqi; top: 46px; rotate: -2.5deg; }
+  .arc-room .arc-room__scores { position: absolute; z-index: 3; left: 38.6cqi; top: 292px; }
+  .arc-room .arc-room__lamp { position: absolute; z-index: 2; top: 20px; }
+  .arc-room .arc-room__cabs { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .arc-room .arc-room__cabs > .arc-cab { pointer-events: auto; position: absolute; }
+  .arc-room .arc-room__cabs > [data-cab="chimney"] { left: 6%; bottom: 74px; width: min(360px, 25cqi); }
+  .arc-room .arc-room__cabs > [data-cab="switchboard"] { left: 38%; bottom: 14px; width: min(460px, 32cqi); }
+  .arc-room .arc-room__cabs > [data-cab="vise"] { left: 72%; bottom: 74px; width: min(340px, 23.6cqi); }
+
+  /* ---------- pipes ---------- */
+  .arc-pipes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .arc-pipe { position: absolute; background: var(--color-gold); box-shadow: inset 0 3px 0 var(--color-gold-hi), inset 0 -3px 0 var(--color-gold-lo), 0 0 0 1.5px var(--color-cocoa); }
+  .arc-pipe--h { left: 44px; right: 44px; top: 12px; height: 16px; }
+  .arc-pipe--v { top: 28px; width: 16px; height: 520px; box-shadow: inset 3px 0 0 var(--color-gold-hi), inset -3px 0 0 var(--color-gold-lo), 0 0 0 1.5px var(--color-cocoa); }
+  .arc-pipe--left { left: 22px; }
+  .arc-pipe--right { right: 22px; }
+  .arc-pipe__elbow { position: absolute; top: 5px; width: 44px; height: 44px; }
+  .arc-pipe__elbow--left { left: 8px; }
+  .arc-pipe__elbow--right { right: 8px; }
+  .arc-pipe__flange { position: absolute; top: 8px; width: 12px; height: 24px; background: var(--color-gold-lo); box-shadow: inset 2px 0 0 var(--color-gold), 0 0 0 1.5px var(--color-cocoa); }
+  .arc-pipe__gauge { position: absolute; top: 24px; margin-left: -24px; }
+  .arc-pipe__gauge--b { top: 22px; }
+  .arc-pipe__valve { position: absolute; top: 22px; margin-left: -26px; }
+
+  /* ---------- pendant lamps ---------- */
+  .arc-lamp { position: relative; width: 64px; display: flex; flex-direction: column; align-items: center; }
+  .arc-lamp__cord { width: 3px; height: 60px; background: var(--color-cocoa); }
+  .arc-lamp__shade { display: block; }
+  .arc-lamp__pool { position: absolute; top: 96px; left: 50%; translate: -50% 0; background: var(--color-gold-hi); pointer-events: none; border-radius: 50% 50% 46% 46%; }
+  .arc-lamp__pool--1 { width: 360px; height: 480px; opacity: 0.06; }
+  .arc-lamp__pool--2 { width: 240px; height: 330px; opacity: 0.08; }
+  .arc-lamp__pool--3 { width: 120px; height: 170px; opacity: 0.1; }
+
+  /* ---------- marquee ---------- */
+  .arc-marquee { --arc-mq-frame: 26px; position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .arc-marquee__hang { display: flex; justify-content: space-between; width: 70%; height: 34px; overflow: hidden; }
+  .arc-marquee__chain { display: block; margin-top: -14px; }
+  .arc-marquee__board { position: relative; width: 100%; aspect-ratio: 3.6 / 1; border: 2px solid var(--color-cocoa); box-shadow: 4px 4px 0 var(--color-cocoa); margin-top: -2px; }
+  .arc-marquee__panel {
+    position: absolute;
+    inset: var(--arc-mq-frame);
+    container-type: inline-size;
+    display: grid;
+    place-items: center;
+    background-color: var(--color-burgundy);
+    background-image: var(--grain-light);
+    box-shadow: inset 0 0 0 2px var(--color-cocoa), inset 4px 4px 0 rgba(43, 27, 18, 0.45);
+    text-align: center;
+  }
+  .arc-marquee__title { margin: 0; display: flex; flex-direction: column; align-items: center; line-height: 1; font-weight: 400; }
+  .arc-marquee__small { font-family: var(--font-fell-sc); font-size: clamp(14px, 6cqi, 26px); letter-spacing: 0.22em; color: var(--color-gold-hi); text-transform: uppercase; }
+  .arc-marquee__big { font-family: var(--font-wood); font-size: clamp(24px, 9cqi, 56px); color: var(--color-gold-hi); text-shadow: 4px 4px 0 var(--color-cocoa); letter-spacing: 0.02em; white-space: nowrap; }
+  .arc-marquee .arc-marquee__bulb { position: absolute; translate: -50% -50%; --d: 12px; }
+  .arc-plaque { position: relative; margin: 14px 0 0; padding: 5px 30px; font-family: var(--font-fell); font-style: italic; font-size: 20px; line-height: 1.2; color: var(--color-cocoa); text-align: center; white-space: nowrap; }
+  .arc-plaque__screw { position: absolute; top: 50%; translate: 0 -50%; }
+  .arc-plaque__screw--l { left: 9px; }
+  .arc-plaque__screw--r { right: 9px; }
+  .arc-marquee[data-out-of-order] .arc-marquee__big { opacity: 0.55; }
+
+  /* ---------- tin sign ---------- */
+  .arc-tin {
+    position: relative;
+    width: 214px;
+    padding: 14px 18px;
+    background-color: #9aa0a2;
+    background-image: var(--grain-light);
+    box-shadow: inset 0 0 0 2px var(--color-cocoa), inset 0 0 0 7px #9aa0a2, inset 0 0 0 9px var(--color-red);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  }
+  .arc-tin__rivet { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--color-gold-hi); box-shadow: 0 0 0 1.5px var(--color-cocoa); }
+  .arc-tin__rivet--tl { left: 12px; top: 12px; }
+  .arc-tin__rivet--tr { right: 12px; top: 12px; }
+  .arc-tin__rivet--bl { left: 12px; bottom: 12px; }
+  .arc-tin__bend { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; background: var(--color-cocoa); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .arc-tin__text { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--font-wood); color: var(--color-red); text-align: center; text-shadow: 1px 1px 0 var(--color-snow); }
+  .arc-tin__l1 { font-size: 20px; line-height: 1.1; }
+  .arc-tin__l2 { font-size: 13px; line-height: 1.2; margin-top: 3px; }
+
+  /* ---------- poster ---------- */
+  .arc-poster { position: relative; width: 150px; }
+  .arc-poster__shadow { position: absolute; inset: 5px -5px -5px 5px; background: var(--color-cocoa); opacity: 0.55; }
+  .arc-poster__paper { position: relative; padding: 18px 12px 12px; background-color: var(--color-aged); background-image: var(--grain-light); box-shadow: 0 0 0 1.5px var(--color-cocoa), inset 0 0 0 4px var(--color-aged), inset 0 0 0 5.5px var(--color-red); text-align: center; color: var(--color-cocoa); }
+  .arc-poster__head { margin: 0; display: flex; flex-direction: column; gap: 2px; font-family: var(--font-wood); font-size: 19px; line-height: 1.05; }
+  .arc-poster__not { font-size: 25px; color: var(--color-red); }
+  .arc-poster__by { margin: 8px 0 0; font-family: var(--font-fell); font-style: italic; font-size: 12px; }
+  .arc-poster__sig { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: var(--color-pencil); rotate: -6deg; }
+  .arc-poster__tack { position: absolute; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-gold-hi); box-shadow: 0 0 0 1.5px var(--color-cocoa), 1.5px 2px 0 var(--color-cocoa); }
+  .arc-poster__tack--l { left: 12px; }
+  .arc-poster__tack--r { right: 12px; }
+
+  /* ---------- high-score card ---------- */
+  .arc-scores { position: relative; width: 252px; padding: 16px 16px 12px; background-color: var(--color-aged); background-image: var(--grain-light); color: var(--color-cocoa); font-family: var(--font-typed); box-shadow: 4px 4px 0 var(--color-cocoa), 0 0 0 1.5px var(--color-cocoa), inset 0 0 0 3px var(--color-aged), inset 0 0 0 4.5px var(--color-gold-lo); rotate: -1deg; }
+  .arc-scores__clip { position: absolute; left: 50%; top: -9px; width: 54px; height: 16px; translate: -50% 0; border-radius: 3px; background: var(--color-gold); box-shadow: inset 2px 2px 0 var(--color-gold-hi), inset -2px -2px 0 var(--color-gold-lo), 0 0 0 1.5px var(--color-cocoa); }
+  .arc-scores__head { margin: 0; font-family: var(--font-wood); font-size: 17px; letter-spacing: 0.04em; text-align: center; font-weight: 400; }
+  .arc-scores__sub { margin: 1px 0 8px; font-size: 11px; text-align: center; text-transform: uppercase; letter-spacing: 0.06em; }
+  .arc-scores__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+  .arc-scores__row { display: flex; align-items: baseline; gap: 8px; font-size: 14px; padding-bottom: 2px; border-bottom: 1.5px dotted rgba(43, 27, 18, 0.5); text-transform: uppercase; }
+  .arc-scores__rank { width: 1.4em; flex: none; opacity: 0.7; }
+  .arc-scores__name { flex: 1; min-width: 0; }
+  .arc-scores__note { display: block; font-size: 10px; text-transform: none; line-height: 1.1; opacity: 0.85; }
+  .arc-scores__score { flex: none; }
+  .arc-scores__empty { margin: 6px 0 2px; font-size: 12px; text-align: center; text-transform: uppercase; }
+  .arc-scores__row--tinsel { color: var(--color-red); animation: arc-flicker 0.5s steps(1) 3; }
+
+  /* ---------- a cabinet in the room ---------- */
+  .arc-cab { position: relative; display: block; width: 100%; --arc-k: 1; transition: opacity 600ms var(--ease-paper), transform 600ms var(--ease-paper); transform-origin: var(--arc-origin, 50% 50%); }
+  .arc-cab__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  .arc-cab[data-zoom="in"] { transform: scale(1.6); z-index: 6; }
+  .arc-cab[data-zoom="out"] { opacity: 0.2; }
+  .arc-board { position: absolute; margin: 0; container-type: inline-size; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1; color: var(--color-gold-hi); pointer-events: none; }
+  .arc-board__small { font-family: var(--font-fell-sc); font-size: clamp(9px, 7cqi, 18px); letter-spacing: 0.18em; text-transform: uppercase; }
+  .arc-board__big { font-family: var(--font-wood); font-size: clamp(14px, 11cqi, 34px); text-shadow: 2px 2px 0 var(--color-cocoa); white-space: nowrap; }
+  .arc-cab[data-cab="switchboard"] .arc-board__small { font-size: clamp(9px, 3.6cqi, 16px); white-space: nowrap; }
+  .arc-cab[data-cab="switchboard"] .arc-board__big { font-size: clamp(16px, 8cqi, 38px); }
+  .arc-cab[data-cab="vise"] .arc-board { flex-direction: row; gap: 0.5em; padding-inline: 9%; }
+  .arc-cab[data-cab="vise"] .arc-board__big { font-size: clamp(13px, 7.4cqi, 26px); }
+  .arc-proof { position: relative; display: inline-block; }
+  .arc-proof--strike { text-decoration: line-through; text-decoration-color: var(--color-pencil); text-decoration-thickness: 3px; }
+  .arc-proof__write { position: absolute; left: 50%; top: -0.9em; translate: -50% 0; rotate: -6deg; font-family: var(--font-hand); font-weight: 600; font-size: 0.8em; color: var(--color-pencil); text-shadow: none; white-space: nowrap; background: var(--color-buff); padding: 0 0.2em; }
+  .arc-proof--caret { width: 0; }
+  .arc-proof--caret::before { content: "^"; position: absolute; left: -0.1em; top: 0.35em; color: var(--color-pencil); font-family: var(--font-hand); font-size: 0.8em; }
+  .arc-proof--caret .arc-proof__write { left: 0.4em; translate: 0 0; top: -1em; }
+
+  .arc-coin { position: absolute; width: 0; height: 0; z-index: 2; }
+  .arc-coin__key { position: absolute; left: 0; top: 0; translate: -50% -50%; scale: var(--arc-k); display: block; }
+  .arc-coin__key[data-popped] { animation: arc-pop 0.5s steps(5) both; }
+  .arc-coin__glow { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; pointer-events: none; scale: var(--arc-k); }
+  .arc-coin__glow i { grid-area: 1 / 1; border-radius: 50%; background: var(--color-gold-hi); }
+  .arc-coin__glow i:nth-child(1) { width: 112px; height: 112px; opacity: 0.1; }
+  .arc-coin__glow i:nth-child(2) { width: 92px; height: 92px; opacity: 0.14; }
+  .arc-coin__glow i:nth-child(3) { width: 78px; height: 78px; opacity: 0.2; }
+  .arc-cab:hover .arc-coin__glow i:nth-child(1) { opacity: 0.2; }
+  .arc-cab:hover .arc-coin__glow i:nth-child(2) { opacity: 0.28; }
+  .arc-cab:hover .arc-coin__glow i:nth-child(3) { opacity: 0.4; }
+  .arc-cup { position: absolute; translate: -50% -50%; scale: var(--arc-k); display: block; width: 30px; height: 30px; pointer-events: none; }
+  .arc-coin__choc { display: block; animation: arc-drop 0.4s steps(4) both; }
+  .arc-reject { position: absolute; z-index: 3; translate: -50% calc(-100% - 46px * var(--arc-k)); width: 9.5em; padding: 6px 8px; font-family: var(--font-typed); font-size: calc(12px * var(--arc-k)); text-transform: uppercase; line-height: 1.2; text-align: center; color: var(--color-cocoa); background: var(--color-aged); box-shadow: 0 0 0 1.5px var(--color-cocoa), 3px 3px 0 var(--color-cocoa); rotate: -2deg; pointer-events: none; }
+  .arc-reject__head { display: block; color: var(--color-red); font-weight: 700; }
+  .arc-reject__line { display: block; text-transform: none; }
+
+  .arc-cab__screen { position: absolute; z-index: 1; container-type: inline-size; overflow: hidden; background: var(--color-night); color: var(--color-aged); box-shadow: inset 0 0 0 2px var(--color-cocoa); }
+  .arc-insert { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 6px 8px; text-align: center; font-family: var(--font-typed); }
+  .arc-insert__title { margin: 0; font-size: clamp(10px, 6cqi, 15px); letter-spacing: 0.06em; color: var(--color-gold-hi); }
+  .arc-insert__row { display: flex; align-items: center; gap: 6px; width: 100%; }
+  .arc-insert__strip { position: relative; flex: 1; height: 12px; background: var(--color-cocoa); box-shadow: 0 0 0 1.5px var(--color-aged); overflow: hidden; }
+  .arc-insert__ink { position: absolute; inset: 0; background: var(--color-gold-hi); transform-origin: left center; }
+  .arc-insert__pct { font-size: clamp(11px, 6.4cqi, 16px); }
+  .arc-insert__line { margin: 0; font-size: clamp(9px, 5cqi, 13px); line-height: 1.25; min-height: 2.5em; }
+  .arc-insert__watch { margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(9px, 4.6cqi, 12px); color: var(--color-red); }
+  .arc-insert__cancel { margin-top: 2px; }
+
+  /* ---------- mobile: a scroll-snap row, cabinets 78vw each ---------- */
+  @media (max-width: 759px) {
+    .arc-room { height: auto; padding: 0 0 8px; }
+    .arc-room__wainscot { top: auto; bottom: 106px; height: 96px; }
+    .arc-room__baseboard { top: auto; bottom: 90px; height: 14px; }
+    .arc-room__floor { top: auto; height: 90px; }
+    .arc-room .arc-room__marquee { position: relative; left: auto; top: auto; translate: none; margin: 0 auto; width: min(calc(100cqi - 24px), 560px); padding-top: 10px; }
+    .arc-marquee { --arc-mq-frame: 20px; }
+    .arc-plaque { font-size: 17px; white-space: normal; padding: 5px 26px; }
+    .arc-room > .arc-lamp { display: none; }
+    .arc-room .arc-room__tin, .arc-room .arc-room__poster, .arc-room .arc-room__scores { position: relative; right: auto; left: auto; top: auto; }
+    .arc-room__wall-row { display: flex; align-items: flex-start; justify-content: center; gap: 14px; padding: 18px 12px 0; position: relative; z-index: 3; }
+    .arc-tin { width: 168px; padding: 12px 14px; }
+    .arc-tin__l1 { font-size: 16px; }
+    .arc-tin__l2 { font-size: 11px; }
+    .arc-poster { width: 124px; }
+    .arc-poster__head { font-size: 15px; }
+    .arc-poster__not { font-size: 20px; }
+    .arc-room .arc-room__scores { margin: 16px auto 0; width: min(252px, calc(100% - 24px)); }
+    .arc-room .arc-room__lamp { display: none; }
+    .arc-room .arc-room__cabs { position: relative; inset: auto; z-index: 5; display: flex; align-items: flex-end; gap: 10px; margin-top: 22px; padding: 0 6vw 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; pointer-events: auto; }
+    .arc-room .arc-room__cabs::-webkit-scrollbar { display: none; }
+    .arc-room .arc-room__cabs > .arc-cab { position: relative; flex: none; width: 78vw !important; left: auto !important; bottom: auto !important; scroll-snap-align: center; }
+    .arc-pipe--v { height: 120px; }
+  }
+  @media (min-width: 760px) {
+    .arc-room__wall-row { display: contents; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arc-coin__key[data-popped], .arc-coin__choc, .arc-scores__row--tinsel, .arc-view__fade { animation: none; }
+    .arc-cab { transition: none; }
+  }
+}
+
+@keyframes arc-pop {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-16px); }
+  100% { transform: translateY(0); }
+}
+@keyframes arc-drop {
+  0% { transform: translateY(-22px); }
+  100% { transform: translateY(0); }
+}
+@keyframes arc-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
